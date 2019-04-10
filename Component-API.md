@@ -1,4 +1,7 @@
 # Attributes（表格属性）
+        countHeightTime 默认值number（ 0 ） 跳到这个页面，倒计时多少秒在去计算表格高度
+                                                  （主要用于页面动画效果，计算高度不准确）
+
         border 是否显示纵向边框
 
         showSummary 是否需要合计 默认 false
