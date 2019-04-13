@@ -9,6 +9,8 @@
         stripe 是否为斑马纹 table
 
         sum-text 合计行第一列的文本	String 默认为‘合计’
+		
+	    rowKey  支持树类型的数据。此时，必须要指定 row-key
 
         totalOption 需要合计的选项（需要开启showSummary：true）
 
