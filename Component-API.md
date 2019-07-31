@@ -1,7 +1,7 @@
 # Attributes（表格属性）
         datas // 表格数据
 
-        record-table-select // 是否记录表格的选项id(必须保证行ID存在，且唯一) 默认为false
+        record-table-select // 是否记录表格的选项id(必须保证行ID存在，且唯一) 默认为false （用于我表格每页选中项进行保存，切换分页，不会导致之前页勾选的选项消失）
 
         drop-action 是否开启掉落元素。（注：就是在表格列中多加一项，用来解决拖动表格引起的表格宽度变小问题，多加一列，页面是看不见的。） 默认为 true
 
@@ -17,17 +17,15 @@
 
         sum-text 合计行第一列的文本	String 默认为合计
 
-	    	row-key  支持树类型的数据。此时，必须要指定 row-key
+	row-key  支持树类型的数据。此时，必须要指定 row-key
 
-        rolling-loading: { default: true, type: Boolean }, // 是否开启滚动加载
+        headerDragStyle: { default: false, type: Boolean }, // 是否修改表格的头部拖动样式  | Boolean | false
 
-        offset: { default: 0, type: [Number, String] }, // 列表滚动到距离底部小于0px,即可触发数据加载的回调（主要用于表格如果每页大量数据）
+        useVirtual: { default: false, type: Boolean }, // 是否开启虚拟滚动 (解决大数据渲染卡顿问题) | Boolean | false
 
-        rolling-loading-size: { default: 5, type: [Number, String] }, // 滚动加载条数（主要用于表格如果每页大量数据）
+        rowHeight: { default: 60, type: Number }, // 行高(必须要设置正确的行高，否则会导致表格计算不正确) 最后与CSS设置的表格行高一致，| Number | 60
 
-        row-height: { default: 60, type: [Number, String] }, // 表体的行高 （注意：一定是你css样式给定的高度）
-
-        height-change: { default: true, type: Boolean } // 是否开启表格高度随数据多少而变化，如数据少的时候，想把分页放在底部（永远处于底部）
+        heightChange: { default: true, type: Boolean } // 是否开启表格高度随数据多少而变化，如数据少的时候，想把分页放在底部（永远处于底部）
 
         total-option 需要合计的选项（需要开启showSummary：true）
 
