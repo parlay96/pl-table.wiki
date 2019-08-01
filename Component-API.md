@@ -1,3 +1,41 @@
+# pl-table
+> 一个表格插件（完美解决百万数据渲染卡顿问题）
+
+> 流畅渲染万级数据并不会影响到el-table的原有功能
+
+> element版本兼容：目前测试能兼容的element-ui的版本为 2.3.9 - 2.9.2
+
+> 2.9.2版本上不兼容表格行获取焦点hover，不支持特别的方法
+
+> author：pengLei
+
+# method of use
+> npm i pl-table vuedraggable
+
+# 报错(使用注意点)
+  原因：内置组件采用JSX写法
+```shell
+    error  in ./node_modules/pl-table/package/src/virtual-table-header-render.js
+    Module parse failed: Unexpected token (64:8)
+    You may need an appropriate loader to handle this file type, currently no loaders are configured to process this file. See https://webpack.js.org/concepts#loaders
+    |   if (isGroup) this.$parent.isGroup = true;
+    |   return (
+    >         <table
+    |     class="el-table__header"
+    |       cellspacing="0"
+```
+
+# 解决上诉问题
+   在webpack.base.conf.js配置如下
+   ![image](https://github.com/livelyPeng/pl-table/blob/master/assets/method.png)
+
+
+# 实例文件（用法）
+  https://github.com/livelyPeng/pl-table/blob/master/Example/index.vue
+
+# Component API
+  https://github.com/penglei1996/pl-table/wiki/Component-API
+
 # Attributes（表格属性）
         datas // 表格数据
 
@@ -17,7 +55,7 @@
 
         sum-text 合计行第一列的文本	String 默认为合计
 
-	row-key  支持树类型的数据。此时，必须要指定 row-key
+	    row-key  支持树类型的数据。此时，必须要指定 row-key
 
         headerDragStyle: { default: false, type: Boolean }, // 是否修改表格的头部拖动样式  | Boolean | false
 
@@ -68,7 +106,7 @@
 
        @expand-change	 当用户对某一行展开或者关闭的时候会触发该事件	row, expandedRows
 
-       @row-click  当某一行被点击时会触发该事件  参数 row, column, event
+        @row-click  当某一行被点击时会触发该事件  参数 row, column, event
 
        @handle-selection-change  当选择项发生变化时会触发该事件 参数为当前选中的值
 
