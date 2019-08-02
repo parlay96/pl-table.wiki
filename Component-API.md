@@ -27,6 +27,8 @@
 
         heightChange: { default: true, type: Boolean } // 是否开启表格高度随数据多少而变化，如数据少的时候，想把分页放在底部（永远处于底部）
 
+        pagingScroll: { default: true, type: Boolean }, // 跳转分页是否需要把表体滚动条回到顶部及左侧
+
         total-option 需要合计的选项（需要开启showSummary：true）
 
         totalOption格式如下 = [{
