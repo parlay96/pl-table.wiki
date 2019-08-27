@@ -1,16 +1,19 @@
-# Attributes（表格属性） 有关于el-table-column配置具体请看element官方文档的table-column属性
+
+**注意: 更多配置具体请看[element官方文档](https://element.faas.ele.me/#/zh-CN/component/table#table-attributes)的table属性/事件/方法，因为有些属性/事件/方法很少用，所以没加入到plTable（你可以自行在plTable里面添加表格属性/事件/方法（修改plTable源码），然后再引入plTable组件的地方传入/调用）**
+
+# Table Attributes（表格属性）
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 datas  |  表格数据  |  array  |  -
 record-table-select  |  是否记录表格的选项id(必须保证行ID存在，且唯一) 默认为false （用于我表格每页选中项进行保存，切换分页，不会导致之前页勾选的选项消失）  |  boolean  |  false
-drop-action  |  是否开启掉落元素 （注：就是在表格列中多加一项，用来解决拖动表格引起的表格宽度变小问题，多加一列，页面是看不见的。） |  boolean  |  true
+drop-action  |  是否开启掉落元素 （注：就是在表格列中多加一项，用来解决拖动表格引起的表格宽度变小问题，导致出现固定列，与表体分开，多加一列，页面是看不见的。） |  boolean  |  true
 border  |  是否显示纵向边框  |  boolean  |  true
 show-summary | 是否需要合计 |  boolean  | false
 highlight-current-row | 是否要高亮当前行 |  boolean  | true
 stripe | 是否为斑马纹 | boolean | false
 sum-text | 合计行第一列的文本 |	String | "合计"2字
-row-key | 支持树类型的数据 | String | -
+row-key | 行数据的 Key，用来优化 Table 的渲染；在使用 reserve-selection 功能与显示树形数据时，该属性是必填的。(注意 use-virtual开启时，无效), | String | -
 header-drag-style |  是否修改表格的头部拖动样式（为true的话，头部样式将变成用前须知那里面的图片效果） | Boolean | false
 use-virtual | 是否开启虚拟滚动 (解决大数据渲染卡顿问题) | Boolean | false
 row-height |  use-virtual未开启的情况可以不需要，行高(必须要设置正确的行高，否则会导致表格计算不正确) 最好与CSS设置的表格行高一致，| Number | 60
@@ -19,19 +22,11 @@ excess-rows |	可视区域上方和下方额外渲染的行数，行数越多表
 paging-scroll | 跳转分页是否需要把表体滚动条回到顶部及左侧 | Boolean | true
 total-option | 需要合计的选项（需要开启showSummary：true） |   totalOption格式如下 = [{ label: '金额', // 需要合计的表头名 unit: '元' // 合计出来的单位名 }] | []
 span-method | 合并行或列的计算方法 / 具体操作请看el-table用法 (注意，当开启useVirtual时 或者 数据每页条数超过50，无效， 原因会渲染慢) | Function | —
-tooltip-effect | tooltip effect 属性 | String | dark/light
-tooltip-placement | Tooltip 的出现位置 (注意：此属性必须开useVirtual才生效)/可选值，自己查看element的Tooltip组件的placement属性 | String | top
+tooltip-effect | tooltip effect 属性 / 可选值： dark/light | String | dark
+tooltip-placement | Tooltip 的出现位置 (注意：此属性必须开useVirtual才生效， 不开启useVirtual，就是默认为top,不可配置) / 可选值: 自己查看element的Tooltip组件的placement属性 | String | top
 
-# Methods（表格的方法, 可以在组件上绑定ref 然后使用  this.$refs.plTable.方法名（））
 
-方法名  |  说明  |  参数
-:----------: | -------  |  :-------:
-toggleAllSelection  |  用于多选表格，切换所有行的选中状态  |  -
-clearSelection |  用于表格多选，清空用户的选择 | -
-toggleRowSelection | 用于表格多选，切换某一行的选中状态 | rows  rows数据格式: [{  row: ror(需要显示的行row), selected: true 设置这一行选中与否（selected 为 true 则选中 }]
-setHeight | 当窗口高度变化或者外层高度变化，就调用该方法（从而刷新表格高度） | -
-
-# Events（表格的事件）
+# Table Events（表格的事件）
 
 事件名  |  说明  |  参数
 :----------: | -------  |  :-------:
@@ -45,7 +40,30 @@ setHeight | 当窗口高度变化或者外层高度变化，就调用该方法�
 @handle-selection-change | 当选择项发生变化时会触发该事件 | selection
 @header-dragend  | 当拖动表头改变了列的宽度的时候会触发该事件  | newWidth, oldWidth, column, event
 
-# Attributes（分页属性）
+
+# Table Methods（表格的方法）
+
+方法名  |  说明  |  参数
+:----------: | -------  |  :-------:
+toggleAllSelection  |  用于多选表格，切换所有行的选中状态  |  -
+clearSelection |  用于表格多选，清空用户的选择 | -
+toggleRowSelection | 用于表格多选，切换某一行的选中状态 | rows  rows数据格式: [{  row: ror(需要显示的行row), selected: true 设置这一行选中与否（selected 为 true 则选中 }]
+setHeight | 当窗口高度变化或者外层高度变化，就调用该方法（从而刷新表格高度） | -
+
+
+# Table-column Attributes
+  **有关于el-table-column配置具体请看element官方文档的table-column属性**
+
+属性  |  说明  |  类型  |  默认值
+:----------: | -------  |  :-------:  |  :-------:
+show-overflow-tooltip | 当内容过长被隐藏时显示 tooltip（文字提示框） | Boolean | false
+resizable | 对应列是否可以通过拖动改变宽度（需要在 el-table 上设置 border 属性为真） | boolean | true
+align | 对齐方式 / 可选值：left/center/right  | String | left
+header-align | 表头对齐方式，若不设置该项，则使用表格的对齐方式 / 可选值： left/center/right | String | —
+
+
+# Pagination Attributes（分页属性）
+  **有关于Pagination分页配置具体请看element官方文档的Pagination**
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
@@ -57,13 +75,15 @@ pageSize | 每页条数 | Number | 1
 currentPage | 当前页 | Number | 1
 paginationLayout | 组件布局，子组件名用逗号分隔 | String | total, sizes, prev, pager, next, jumper
 
-# Events（分页的事件）
+
+# Pagination Events（分页的事件）
 
 事件名  |  说明  |  参数
 :----------: | -------  |  :-------:
 @handlePageSize | 获取当前分页的数据 | page,size
 
-# Attributes（操作（显示字段）属性）
+
+# Field Attributes（操作（显示字段）属性）
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
@@ -73,14 +93,16 @@ fieldTitle  | 弹框的标题 | String |选择显示字段
 amendBtnIcon  | 修改字段名按钮的图标字体 (必须是iconfont字体) | String | 'el-icon-edit'
 field-sort | 显示字段是否排序（使用排序前  先安装vuedraggable， npm i vuedraggable） |  Boolean | true
 
-# Events（操作（显示字段）的事件）
+
+# Field Events（操作（显示字段）的事件）
 
 事件名  |  说明  |  参数
 :----------: | -------  |  :-------:
 @amend-field  | 修改单个字段按钮点击事件 |  row, index
 @show-field  | 获取当前的需要显示的字段 |  当前的字段数组
 
-# Methods（操作（显示字段）的方法）
+
+# Field Methods（操作（显示字段）的方法）
 
 方法名  |  说明  |  参数
 :----------: | -------  |  :-------:
