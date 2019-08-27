@@ -1,4 +1,4 @@
-# Attributes（表格属性）
+# Attributes（表格属性） 有关于el-table-column配置具体请看element官方文档的table-column属性
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
@@ -11,13 +11,16 @@ highlight-current-row | 是否要高亮当前行 |  boolean  | true
 stripe | 是否为斑马纹 | boolean | false
 sum-text | 合计行第一列的文本 |	String | "合计"2字
 row-key | 支持树类型的数据 | String | -
-header-drag-style |  是否修改表格的头部拖动样式 | Boolean | false
+header-drag-style |  是否修改表格的头部拖动样式（为true的话，头部样式将变成用前须知那里面的图片效果） | Boolean | false
 use-virtual | 是否开启虚拟滚动 (解决大数据渲染卡顿问题) | Boolean | false
-row-height | 行高(必须要设置正确的行高，否则会导致表格计算不正确) 最后与CSS设置的表格行高一致，| Number | 60
+row-height |  use-virtual未开启的情况可以不需要，行高(必须要设置正确的行高，否则会导致表格计算不正确) 最好与CSS设置的表格行高一致，| Number | 60
 height-change | 是否开启表格高度随数据多少而变化，如数据少的时候，想把分页放在底部（永远处于底部） | Boolean | true
 excess-rows |	可视区域上方和下方额外渲染的行数，行数越多表格接替渲染效果越好，但越耗性能	| Number | 3
 paging-scroll | 跳转分页是否需要把表体滚动条回到顶部及左侧 | Boolean | true
 total-option | 需要合计的选项（需要开启showSummary：true） |   totalOption格式如下 = [{ label: '金额', // 需要合计的表头名 unit: '元' // 合计出来的单位名 }] | []
+span-method | 合并行或列的计算方法 / 具体操作请看el-table用法 (注意，当开启useVirtual时 或者 数据每页条数超过50，无效， 原因会渲染慢) | Function | —
+tooltip-effect | tooltip effect 属性 | String | dark/light
+tooltip-placement | Tooltip 的出现位置 (注意：此属性必须开useVirtual才生效)/可选值，自己查看element的Tooltip组件的placement属性 | String | top
 
 # Methods（表格的方法, 可以在组件上绑定ref 然后使用  this.$refs.plTable.方法名（））
 
