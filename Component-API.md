@@ -1,4 +1,3 @@
-
 **注意: 更多配置具体请看[element官方文档](https://element.faas.ele.me/#/zh-CN/component/table#table-attributes)的table属性/事件/方法，因为有些属性/事件/方法很少用，所以没加入到plTable（你可以自行在plTable里面添加表格属性/事件/方法（修改plTable源码），然后再引入plTable组件的地方传入/调用）**
 
 # Table Attributes（表格属性）
@@ -10,8 +9,12 @@ record-table-select  |  是否记录表格的选项id(必须保证行ID存在，
 drop-action  |  是否开启掉落元素 （注：就是在表格列中多加一项，用来解决拖动表格引起的表格宽度变小问题，导致出现固定列，与表体分开，多加一列，页面是看不见的。） |  boolean  |  true
 border  |  是否显示纵向边框  |  boolean  |  true
 show-summary | 是否需要合计 |  boolean  | false
+show-header	| 是否显示表头 |	boolean	|	true
+empty-text | 空数据时显示的文本内容 | String	|	暂无数据
+default-expand-all | 是否默认展开所有行，当 Table 包含展开行存在或者为树形表格时有效 | Boolean	|	false
 highlight-current-row | 是否要高亮当前行 |  boolean  | true
 stripe | 是否为斑马纹 | boolean | false
+tree-props | 渲染嵌套数据的配置选项	| Object	|	{ hasChildren: 'hasChildren', children: 'children' }
 sum-text | 合计行第一列的文本 |	String | "合计"2字
 row-key | 行数据的 Key，用来优化 Table 的渲染；在使用 reserve-selection 功能与显示树形数据时，该属性是必填的。(注意 use-virtual开启时，无效), | String | -
 header-drag-style |  是否修改表格的头部拖动样式（为true的话，头部样式将变成用前须知那里面的图片效果） | Boolean | false
@@ -20,11 +23,11 @@ row-height |  use-virtual未开启的情况可以不需要，行高(必须要设
 height-change | 是否开启表格高度随数据多少而变化，如数据少的时候，想把分页放在底部（永远处于底部） | Boolean | true
 excess-rows |	可视区域上方和下方额外渲染的行数，行数越多表格接替渲染效果越好，但越耗性能	| Number | 3
 paging-scroll | 跳转分页是否需要把表体滚动条回到顶部及左侧 | Boolean | true
-total-option | 需要合计的选项（需要开启showSummary：true） |   totalOption格式如下 = [{ label: '金额', // 需要合计的表头名 unit: '元' // 合计出来的单位名 }] | []
 span-method | 合并行或列的计算方法 / 具体操作请看el-table用法 (注意，当开启useVirtual时 或者 数据每页条数超过50，无效， 原因会渲染慢) | Function | —
 tooltip-effect | tooltip effect 属性 / 可选值： dark/light | String | dark
 tooltip-placement | Tooltip 的出现位置 (注意：此属性必须开useVirtual才生效， 不开启useVirtual，就是默认为top,不可配置) / 可选值: 自己查看element的Tooltip组件的placement属性 | String | top
-
+total-option | 需要合计的选项（需要开启showSummary：true） （注意：当写了自定义合计方法（summary-method），此属性不在生效） |   totalOption格式如下 = [{ label: '金额', // 需要合计的表头名 unit: '元' // 合计出来的单位名 }] | []
+summary-method | 自定义的合计计算方法，（注意：当写了自定义合计方法，total-option属性不在生效） |	Function({ columns, data })	| —
 
 # Table Events（表格的事件）
 
@@ -107,5 +110,3 @@ field-sort | 显示字段是否排序（使用排序前  先安装vuedraggable�
 方法名  |  说明  |  参数
 :----------: | -------  |  :-------:
 plDialogOpens | 打开弹窗 | -
-
-
