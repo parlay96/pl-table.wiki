@@ -1,3 +1,4 @@
+
 **注意: 更多配置具体请看[element官方文档](https://element.faas.ele.me/#/zh-CN/component/table#table-attributes)的table属性/事件/方法，因为有些属性/事件/方法很少用，所以没加入到plTable（你可以自行在plTable里面添加表格属性/事件/方法（修改plTable源码），然后再引入plTable组件的地方传入/调用）**
 
 # Table Attributes（表格属性）
@@ -5,6 +6,7 @@
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 datas  |  表格数据  |  array  |  -
+height-switch | 是否需求去计算表格高度，为false就相当于自适应高度，为true相当于会去计算外层高度，超出高度表格出现滚动条 (注意为false时候，请不要设置useVirtual属性) |  boolean  |  true
 record-table-select  |  是否记录表格的选项id(必须保证行ID存在，且唯一) 默认为false （用于我表格每页选中项进行保存，切换分页，不会导致之前页勾选的选项消失）  |  boolean  |  false
 drop-action  |  是否开启掉落元素 （注：就是在表格列中多加一项，用来解决拖动表格引起的表格宽度变小问题，导致出现固定列，与表体分开，多加一列，页面是看不见的。） |  boolean  |  true
 border  |  是否显示纵向边框  |  boolean  |  true
