@@ -1,4 +1,3 @@
-
 **注意: 更多配置具体请看[element官方文档](https://element.faas.ele.me/#/zh-CN/component/table#table-attributes)的table属性/事件/方法，因为有些属性/事件/方法很少用，所以没加入到plTable（你可以自行在plTable里面添加表格属性/事件/方法（修改plTable源码），然后再引入plTable组件的地方传入/调用）**
 
 # Table Attributes（表格属性）
@@ -6,7 +5,7 @@
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 datas  |  表格数据  |  array  |  -
-height-switch | 是否需求去计算表格高度，为false就相当于自适应高度，为true相当于会去计算外层高度，超出高度表格出现滚动条 (注意为false时候，请不要设置useVirtual属性) |  boolean  |  true
+height-switch | 是否需要去计算表格高度，为false就相当于自适应高度，为true相当于会去计算外层高度，超出高度表格出现滚动条 (注意为false时候，请不要设置useVirtual属性) |  boolean  |  true
 record-table-select  |  是否记录表格的选项id(必须保证行ID存在，且唯一) 默认为false （用于我表格每页选中项进行保存，切换分页，不会导致之前页勾选的选项消失）  |  boolean  |  false
 drop-action  |  是否开启掉落元素 （注：就是在表格列中多加一项，用来解决拖动表格引起的表格宽度变小问题，导致出现固定列，与表体分开，多加一列，页面是看不见的。） |  boolean  |  true
 border  |  是否显示纵向边框  |  boolean  |  true
@@ -54,6 +53,8 @@ toggleAllSelection  |  用于多选表格，切换所有行的选中状态  |  -
 clearSelection |  用于表格多选，清空用户的选择 | -
 toggleRowSelection | 用于表格多选，切换某一行的选中状态 | rows  rows数据格式: [{  row: ror(需要显示的行row), selected: true 设置这一行选中与否（selected 为 true 则选中 }]
 setHeight | 当窗口高度变化或者外层高度变化，就调用该方法（从而刷新表格高度） | -
+toggleRowExpansion | 用于可展开表格与树形表格，切换某一行的展开状态，如果使用了第二个参数，则是设置这一行展开与否（expanded 为 true 则展开） | row, expanded
+setCurrentRow | 用于单选表格，设定某一行为选中行，如果调用时不加参数，则会取消目前高亮行的选中状态。 | row
 
 
 # Table-column Attributes
