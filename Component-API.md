@@ -7,8 +7,9 @@
 datas  |  表格数据  |  array  |  -
 height-switch | 是否需要去计算表格高度，为false就相当于自适应高度，为true相当于会去计算外层高度，超出高度表格出现滚动条 (注意为false时候，请不要设置useVirtual属性) |  boolean  |  true
 record-table-select  |  是否记录表格的选项id(必须保证行ID存在，且唯一) 默认为false （用于我表格每页选中项进行保存，切换分页，不会导致之前页勾选的选项消失）  |  boolean  |  false
-drop-action  |  是否开启掉落元素 （注：就是在表格列中多加一项，用来解决拖动表格引起的表格宽度变小问题，导致出现固定列，与表体分开，多加一列，页面是看不见的。） |  boolean  |  true
+drop-action  |  是否开启掉落元素 （注：就是在表格列中多加一列，用来解决拖动表格引起的表格宽度变小问题，导致出现固定列，与表体分开。多加一列就是为了去自适应当表格拖动列宽小了，然后多加一列去填满剩余的宽度） |  boolean  |  true
 border  |  是否显示纵向边框  |  boolean  |  true
+size | Table 的尺寸 / 可选值 medium / small / mini | String | -
 show-summary | 是否需要合计 |  boolean  | false
 show-header	| 是否显示表头 |	boolean	|	true
 empty-text | 空数据时显示的文本内容 | String	|	暂无数据
@@ -21,7 +22,7 @@ row-key | 行数据的 Key，用来优化 Table 的渲染；在使用 reserve-se
 header-drag-style |  是否修改表格的头部拖动样式（为true的话，头部样式将变成用前须知那里面的图片效果） | Boolean | false
 use-virtual | 是否开启虚拟滚动 (解决大数据渲染卡顿问题) | Boolean | false
 row-height |  use-virtual未开启的情况可以不需要，行高(必须要设置正确的行高，否则会导致表格计算不正确) 最好与CSS设置的表格行高一致，| Number | 60
-height-change | 是否开启表格高度随数据多少而变化，如数据少的时候，想把分页放在底部（永远处于底部） | Boolean | true
+height-change | 是否开启表格高度随数据多少而变化，如数据少的时候，表格高度就变小 那你就改成true； 如你想要表格永远处于外层盒子多高，表格就多高 那你就改成 false， | Boolean | true
 excess-rows |	可视区域上方和下方额外渲染的行数，行数越多表格接替渲染效果越好，但越耗性能	| Number | 3
 paging-scroll | 跳转分页是否需要把表体滚动条回到顶部及左侧 | Boolean | true
 span-method | 合并行或列的计算方法 / 具体操作请看el-table用法 (注意，当开启useVirtual时 或者 数据每页条数超过50，无效， 原因会渲染慢) | Function | —
@@ -29,6 +30,9 @@ tooltip-effect | tooltip effect 属性 / 可选值： dark/light | String | dark
 tooltip-placement | Tooltip 的出现位置 (注意：此属性必须开useVirtual才生效， 不开启useVirtual，就是默认为top,不可配置) / 可选值: 自己查看element的Tooltip组件的placement属性 | String | top
 total-option | 需要合计的选项（需要开启showSummary：true） （注意：当写了自定义合计方法（summary-method），此属性不在生效） |   totalOption格式如下 = [{ label: '金额', // 需要合计的表头名 unit: '元' // 合计出来的单位名 }] | []
 summary-method | 自定义的合计计算方法，（注意：当写了自定义合计方法，total-option属性不在生效） |	Function({ columns, data })	| —
+addfence | 是否需要在表格尾部添加一行计算表格围栏。（比如你觉得合计一行不够，你还需要求平均值，或者其他）默认为帮你求平均值 | 如果你要自定义 请看fenceMethod属性 | Boolean | false
+fence-method | 自定义新添加计算围栏的计算方法（类似自定义合计算方法一样）| Function({ columns, data }) | -
+
 
 # Table Events（表格的事件）
 
@@ -51,7 +55,7 @@ summary-method | 自定义的合计计算方法，（注意：当写了自定义
 :----------: | -------  |  :-------:
 toggleAllSelection  |  用于多选表格，切换所有行的选中状态  |  -
 clearSelection |  用于表格多选，清空用户的选择 | -
-toggleRowSelection | 用于表格多选，切换某一行的选中状态 | rows  rows数据格式: [{  row: ror(需要显示的行row), selected: true 设置这一行选中与否（selected 为 true 则选中 }]
+toggleRowSelection | 用于表格多选，切换某一行的选中状态 | rows 数据格式: [{  row: row 行, selected: true || false 如果使用了第二个参数(可以不使用)，则是设置这一行选中与否（selected 为 true 则选中）}]
 setHeight | 当窗口高度变化或者外层高度变化，就调用该方法（从而刷新表格高度） | -
 toggleRowExpansion | 用于可展开表格与树形表格，切换某一行的展开状态，如果使用了第二个参数，则是设置这一行展开与否（expanded 为 true 则展开） | row, expanded
 setCurrentRow | 用于单选表格，设定某一行为选中行，如果调用时不加参数，则会取消目前高亮行的选中状态。 | row
