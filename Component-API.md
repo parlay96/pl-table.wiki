@@ -1,4 +1,4 @@
-**注意: 更多配置具体请看[element官方文档](https://element.faas.ele.me/#/zh-CN/component/table#table-attributes)的table属性/事件/方法，因为有些属性/事件/方法很少用，所以没加入到plTable（你可以自行在plTable里面添加表格属性/事件/方法（修改plTable源码），然后再引入plTable组件的地方传入/调用）**
+**注意: 更多配置具体请看[element官方文档](https://element.faas.ele.me/#/zh-CN/component/table#table-attributes)的table属性/事件/方法，因为有些属性/事件/方法很少用，所以没加入到plTable（你可以自行在plTable.vue里面添加表格属性/事件/方法（修改plTable源码），然后再引入plTable组件的地方传入/调用）， 如果你是cdn方式则不能修改pl-table源码**
 
 # Table Attributes（表格属性）
 
