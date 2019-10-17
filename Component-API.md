@@ -59,7 +59,7 @@ toggleRowSelection | 用于表格多选，切换某一行的选中状态 | rows 
 setHeight | 当窗口高度变化或者外层高度变化，就调用该方法（从而刷新表格高度） | -
 toggleRowExpansion | 用于可展开表格与树形表格，切换某一行的展开状态，如果使用了第二个参数，则是设置这一行展开与否（expanded 为 true 则展开） | row, expanded
 setCurrentRow | 用于单选表格，设定某一行为选中行，如果调用时不加参数，则会取消目前高亮行的选中状态。 | row
-
+pagingScrollTopLeft | 让表格滚动条回到顶部和左侧。  场景：当我滚动到底部时，切换分页，不让滚动条在底部或者右侧 | -
 
 # Table-column Attributes
   **有关于el-table-column配置具体请看element官方文档的table-column属性**
