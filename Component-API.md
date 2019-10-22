@@ -1,13 +1,12 @@
-**注意: 更多配置具体请看[element官方文档](https://element.faas.ele.me/#/zh-CN/component/table#table-attributes)的table属性/事件/方法，因为有些属性/事件/方法很少用，所以没加入到plTable（你可以自行在plTable.vue里面添加表格属性/事件/方法（修改plTable源码），然后再引入plTable组件的地方传入/调用）， 如果你是cdn方式则不能修改pl-table源码**
+**注意: pl-table当前对应的element-ui的文档是 2.12.0， 更多配置具体请看element官方文档的table属性/事件/方法，因为有些属性/事件/方法很少用，所以没加入到plTable（你可以自行在plTable.vue里面添加表格属性/事件/方法（修改plTable源码），然后再引入plTable组件的地方传入/调用）， 如果你是cdn方式则不能修改pl-table源码**
 
 # Table Attributes（表格属性）
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 datas  |  表格数据  |  array  |  -
-height-switch | 是否需要去计算表格高度，为false就相当于自适应高度，为true相当于会去计算外层高度，超出高度表格出现滚动条 (注意为false时候，请不要设置useVirtual属性) |  boolean  |  true
 record-table-select  |  是否记录表格的选项id(必须保证行ID存在，且唯一) 默认为false （用于我表格每页选中项进行保存，切换分页，不会导致之前页勾选的选项消失）  |  boolean  |  false
-drop-action  |  是否开启掉落元素 （注：就是在表格列中多加一列，用来解决拖动表格引起的表格宽度变小问题，导致出现固定列，与表体分开。多加一列就是为了去自适应当表格拖动列宽小了，然后多加一列去填满剩余的宽度） |  boolean  |  true
+drop-action  |  是否开启掉落元素 （注：就是在表格列中多加一列,这一列你表面是看不见的，用来解决拖动表格引起的表格宽度变小问题，导致出现固定列，与表体分开。多加一列就是为了去自适应当表格拖动列宽小了，然后多加一列去填满剩余的宽度） |  boolean  |  true
 border  |  是否显示纵向边框  |  boolean  |  true
 size | Table 的尺寸 / 可选值 medium / small / mini | String | -
 show-summary | 是否需要合计 |  boolean  | false
@@ -19,19 +18,26 @@ stripe | 是否为斑马纹 | boolean | false
 tree-props | 渲染嵌套数据的配置选项	| Object	|	{ hasChildren: 'hasChildren', children: 'children' }
 sum-text | 合计行第一列的文本 |	String | "合计"2字
 row-key | 行数据的 Key，用来优化 Table 的渲染；在使用 reserve-selection 功能与显示树形数据时，该属性是必填的。(注意 use-virtual开启时，无效), | String | -
-header-drag-style |  是否修改表格的头部拖动样式（为true的话，头部样式将变成用前须知那里面的图片效果） | Boolean | false
+header-drag-style |  是否修改表格的头部拖动样式， 在配置了header-drag-style属性为true情况下，如果表格列不可被拖动时（怎么设置表格列不可被拖动，请看Table-column属性），那么头部列的右边框线不显示, 但是如果你想列不可被拖动时，表头列右边框线依然显示，请配置header-drag-show | Boolean | false
+header-drag-show | 在配置了header-drag-style属性为true情况下， 如果你想列不可被拖动时，表头列右边框线依然显示，那么就设置为true | Boolean | true
 use-virtual | 是否开启虚拟滚动 (解决大数据渲染卡顿问题) | Boolean | false
-row-height |  use-virtual未开启的情况可以不需要，行高(必须要设置正确的行高，否则会导致表格计算不正确) 最好与CSS设置的表格行高一致，| Number | 60
-height-change | 是否开启表格高度随数据多少而变化，如数据少的时候，表格高度就变小 那你就改成true； 如你想要表格永远处于外层盒子多高，表格就多高 那你就改成 false， | Boolean | true
+row-height |  use-virtual未开启的情况可以不需要，行高(必须要设置行高，否则会导致表格计算不正确) | Number | 60
 excess-rows |	可视区域上方和下方额外渲染的行数，行数越多表格接替渲染效果越好，但越耗性能	| Number | 3
-paging-scroll | 跳转分页是否需要把表体滚动条回到顶部及左侧 | Boolean | true
-span-method | 合并行或列的计算方法 / 具体操作请看el-table用法 (注意，当开启useVirtual时 或者 数据每页条数超过50，无效， 原因会渲染慢) | Function | —
+paging-scroll | 跳转分页是否需要把表体滚动条回到顶部及左侧 (只针对pl-table自带的分页器，自己写的分页器得自己手动调用pagingScrollTopLeft（）方法) | Boolean | true
+span-method | 合并行或列的计算方法 | Function | —
 tooltip-effect | tooltip effect 属性 / 可选值： dark/light | String | dark
 tooltip-placement | Tooltip 的出现位置 (注意：此属性必须开useVirtual才生效， 不开启useVirtual，就是默认为top,不可配置) / 可选值: 自己查看element的Tooltip组件的placement属性 | String | top
 total-option | 需要合计的选项（需要开启showSummary：true） （注意：当写了自定义合计方法（summary-method），此属性不在生效） |   totalOption格式如下 = [{ label: '金额', // 需要合计的表头名 unit: '元' // 合计出来的单位名 }] | []
 summary-method | 自定义的合计计算方法，（注意：当写了自定义合计方法，total-option属性不在生效） |	Function({ columns, data })	| —
 addfence | 是否需要在表格尾部添加一行计算表格围栏。（比如你觉得合计一行不够，你还需要求平均值，或者其他）默认为帮你求平均值 | 如果你要自定义 请看fenceMethod属性 | Boolean | false
 fence-method | 自定义新添加计算围栏的计算方法（类似自定义合计算方法一样）| Function({ columns, data }) | -
+big-data-checkbox | 大量数据时候（至少数据量大于3000条每页），表格存在selection选择列表时，是否开启解决全选卡顿（缓慢）问题，开启此项可能影响table-column的selectable属性功能，最好不要使用selectable | Boolean | false
+auto-resize |  父元素响应式监听（对于父元素可能存在动态变化的场景,然后表格根据父元素宽高变化重新布局， 比如你的表格，想根据浏览器窗口变化而变化宽高度，那么你给用pl-table组件的外层元素动态改变宽高度后，pl-table会宽高度变化）当然你也可以通过手动去调用setHeight()  | Boolean | false
+height-switch | 是否需要去计算表格高度，为false就相当于自适应高度，为true相当于会去计算外层高度，超出高度表格出现滚动条 (注意为false时候，请不要设置useVirtual属性) |  boolean  |  true
+height-change | 是否开启表格高度随数据多少而变化，如数据少的时候，表格高度就变小 那你就改成true； 如你想要表格永远处于外层盒子多高，表格就多高 那你就改成 false， | Boolean | true
+row-class-name | 行的 className 的回调方法，也可以使用字符串为所有行设置一个固定的 className | Function({row, rowIndex})/String | -
+cell-class-name | 行单元格的 className 的回调方法，也可以使用字符串为所有单元格设置一个固定的 className | Function({row, column, rowIndex, columnIndex})/String | -
+header-row-class-name | 表头行的 className 的回调方法，也可以使用字符串为所有表头行设置一个固定的 className | Function({row, rowIndex})/String | -
 
 
 # Table Events（表格的事件）
@@ -41,12 +47,14 @@ fence-method | 自定义新添加计算围栏的计算方法（类似自定义�
 @table-select-change | 整个表格Checkbox选中的row的id数组, 必须保证row（表格的行数据）存在id且唯一，没有ID可以自己造  注意 : 1. 当@handle-selection-change或者@select或者@select-all事件触发，就会触发这个事件 （可以用来回显表格勾选状态） 2. 参数为 tableSelectData， cancelSelectData  3.  第一个参数是当前表格（含分页）选中项id数组, 第二个参数是当前表格（含分页）取消项id数组  4. 该事件触发方式 需要设置表格属性  record-table-select：true// 具体看表格属性 | tableSelectData， cancelSelectData
 @select-all	| 当用户手动勾选全选 Checkbox 时触发的事件 |	selection
 @select  | 当用户手动勾选数据行的 Checkbox 时触发的事件 |	selection, row
+@selection-change | 当选择项发生变化时会触发该事件 | selection
 @load-complete  | 当表格加载完成的事件回调 (当高度变化，数据变化，都会重新去计算表格，重新绘画表格，所以需要有些情况，想知道表格加载情况) |  plTable实例对象
 @row-dblclick | 当某一行被双击时会触发该事件 | row, column, event
+@header-click | 当某一列的表头被点击时会触发该事件 | column, event
 @expand-change	| 当用户对某一行展开或者关闭的时候会触发该事件 |	row, expandedRows
 @row-click  | 当某一行被点击时会触发该事件  | row, column, event
-@handle-selection-change | 当选择项发生变化时会触发该事件 | selection
 @header-dragend  | 当拖动表头改变了列的宽度的时候会触发该事件  | newWidth, oldWidth, column, event
+@table-body-scroll | 当表体滚动时触发，无论横向还是竖向， 你拿到了table实例，你可以写你自己的功能哦 |  table, event
 
 
 # Table Methods（表格的方法）
@@ -60,6 +68,7 @@ setHeight | 当窗口高度变化或者外层高度变化，就调用该方法�
 toggleRowExpansion | 用于可展开表格与树形表格，切换某一行的展开状态，如果使用了第二个参数，则是设置这一行展开与否（expanded 为 true 则展开） | row, expanded
 setCurrentRow | 用于单选表格，设定某一行为选中行，如果调用时不加参数，则会取消目前高亮行的选中状态。 | row
 pagingScrollTopLeft | 让表格滚动条回到顶部和左侧。  场景：当我滚动到底部时，切换分页，不让滚动条在底部或者右侧 | -
+
 
 # Table-column Attributes
   **有关于el-table-column配置具体请看element官方文档的table-column属性**
@@ -77,13 +86,13 @@ header-align | 表头对齐方式，若不设置该项，则使用表格的对�
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
-paginationShow | 是否需要分页器 | Boolean  | true
-pagerCount | 页码按钮的数量，当总页数超过该值时会折叠 | Number  | 5
+pagination-show | 是否需要分页器 | Boolean  | true
+pager-count | 页码按钮的数量，当总页数超过该值时会折叠 | Number  | 5
 page-sizes |	每页显示个数选择器的选项设置 | [number， number，number]  |	[10, 20, 30, 50]
-ptTotal | 数据总条数 | Number | 0
-pageSize | 每页条数 | Number | 1
-currentPage | 当前页 | Number | 1
-paginationLayout | 组件布局，子组件名用逗号分隔 | String | total, sizes, prev, pager, next, jumper
+pt-total | 数据总条数 | Number | 0
+page-size | 每页条数 | Number | 10
+current-page | 当前页 | Number | 1
+pagination-layout | 组件布局，子组件名用逗号分隔 | String | total, sizes, prev, pager, next, jumper
 
 
 # Pagination Events（分页的事件）
@@ -97,11 +106,11 @@ paginationLayout | 组件布局，子组件名用逗号分隔 | String | total, 
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
-dialogData | 选择显示字段数组 格式如下 [{ name: '我的', // 字段名 state: true, // 选择状态 disabled: true // 是否禁用 }] | Array  | []
-showAmend  | 是否显示修改字段名按钮 | Boolean | false
-fieldTitle  | 弹框的标题 | String |选择显示字段
-amendBtnIcon  | 修改字段名按钮的图标字体 (必须是iconfont字体) | String | 'el-icon-edit'
-field-sort | 显示字段是否排序（使用排序前  先安装vuedraggable， npm i vuedraggable） |  Boolean | true
+dialog-data | 选择显示字段数组 格式如下 [{ name: '我的', // 字段名 state: true, // 选择状态 disabled: true // 是否禁用 }] | Array  | []
+show-amend  | 是否显示修改字段名按钮 | Boolean | false
+field-title  | 弹框的标题 | String |选择显示字段
+amend-btn-icon  | 修改字段名按钮的图标字体 (必须是iconfont字体) | String | 'el-icon-edit'
+field-sort | 显示字段是否排序 |  Boolean | true
 
 
 # Field Events（操作（显示字段）的事件）
