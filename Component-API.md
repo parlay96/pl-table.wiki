@@ -6,7 +6,6 @@
 :----------: | -------  |  :-------:  |  :-------:
 datas  |  表格数据  |  array  |  -
 record-table-select  |  是否记录表格的选项id(必须保证行ID存在，且唯一) 默认为false （用于我表格每页选中项进行保存，切换分页，不会导致之前页勾选的选项消失）  |  boolean  |  false
-drop-action  |  是否开启掉落元素 （注：就是在表格列中多加一列,这一列你表面是看不见的，用来解决拖动表格引起的表格宽度变小问题，导致出现固定列，与表体分开。多加一列就是为了去自适应当表格拖动列宽小了，然后多加一列去填满剩余的宽度） |  boolean  |  true
 border  |  是否显示纵向边框  |  boolean  |  true
 size | Table 的尺寸 / 可选值 medium / small / mini | String | -
 show-summary | 是否需要合计 |  boolean  | false
@@ -75,6 +74,7 @@ pagingScrollTopLeft | 让表格滚动条回到顶部和左侧。  场景：当�
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
+drop-action  |  开启掉落元素 （注：就是在表格列中多加一列,这一列你表面是看不见的，用来解决拖动表格引起的表格宽度变小问题，导致出现固定列，与表体分开。多加一列就是为了去自适应当表格拖动列宽小了，然后多加一列去填满剩余的宽度）不知道是啥意思不要紧，一般不会用，用法请看底部） |  boolean  |  false
 show-overflow-tooltip | 当内容过长被隐藏时显示 tooltip（文字提示框） | Boolean | false
 resizable | 对应列是否可以通过拖动改变宽度（需要在 el-table 上设置 border 属性为真） | boolean | true
 align | 对齐方式 / 可选值：left/center/right  | String | left
@@ -126,3 +126,14 @@ field-sort | 显示字段是否排序 |  Boolean | true
 方法名  |  说明  |  参数
 :----------: | -------  |  :-------:
 plDialogOpens | 打开弹窗 | -
+
+
+# 附加一项 掉落元素在表格中的写法
+ <pl-table-column :resizable="false" drop-action>
+          <template slot="header" slot-scope="scope" label="我纯属占位">
+            <div style="opacity: 0;width: 10px;overflow: hidden;height: 2px">我纯属占位</div>
+          </template>
+          <template slot-scope="scope">
+            <div style="opacity: 0;width: 10px;overflow: hidden;height: 2px">我纯属占位</div>
+          </template>
+ </pl-table-column>
