@@ -1,8 +1,8 @@
-**注意: pl-table当前对应的element-ui的文档是 2.12.0， 更多配置具体请看element官方文档的table属性/事件/方法，因为有些属性/事件/方法很少用，所以没加入到plTable）**
+**注意: pl-table当前对应的element-ui的文档是 2.12.0， 更多配置具体请看element官方文档的table属性/事件/方法，因为有些属性/事件/方法很少用，所以没加入到plTable**
 
 # Table Attributes（表格属性）
 
-属性  |  说明  |  类型  |  默认值
+属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 datas  |  表格数据  |  array  |  -
 record-table-select  |  是否记录表格的选项id(必须保证行ID存在，且唯一) 默认为false （用于我表格每页选中项进行保存，切换分页，不会导致之前页勾选的选项消失）  |  boolean  |  false
@@ -41,7 +41,7 @@ header-row-class-name | 表头行的 className 的回调方法，也可以使用
 
 # Table Events（表格的事件）
 
-事件名  |  说明  |  参数
+事件名  |  说明  |  参数
 :----------: | -------  |  :-------:
 @table-select-change | 整个表格Checkbox选中的row的id数组, 必须保证row（表格的行数据）存在id且唯一，没有ID可以自己造  注意 : 1. 当@handle-selection-change或者@select或者@select-all事件触发，就会触发这个事件 （可以用来回显表格勾选状态） 2. 参数为 tableSelectData， cancelSelectData  3.  第一个参数是当前表格（含分页）选中项id数组, 第二个参数是当前表格（含分页）取消项id数组  4. 该事件触发方式 需要设置表格属性  record-table-select：true// 具体看表格属性 | tableSelectData， cancelSelectData
 @select-all	| 当用户手动勾选全选 Checkbox 时触发的事件 |	selection
@@ -58,7 +58,7 @@ header-row-class-name | 表头行的 className 的回调方法，也可以使用
 
 # Table Methods（表格的方法）
 
-方法名  |  说明  |  参数
+方法名  |  说明  |  参数
 :----------: | -------  |  :-------:
 toggleAllSelection  |  用于多选表格，切换所有行的选中状态  |  -
 clearSelection |  用于表格多选，清空用户的选择 | -
@@ -72,7 +72,7 @@ pagingScrollTopLeft | 让表格滚动条回到顶部和左侧。  场景：当�
 # Table-column Attributes
   **有关于el-table-column配置具体请看element官方文档的table-column属性**
 
-属性  |  说明  |  类型  |  默认值
+属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 drop-action  |  开启掉落元素 （注：就是在表格列中多加一列,这一列你表面是看不见的，用来解决拖动表格引起的表格宽度变小问题，导致出现固定列，与表体分开。多加一列就是为了去自适应当表格拖动列宽小了，然后多加一列去填满剩余的宽度）不知道是啥意思不要紧，一般不会用，用法请看底部） |  boolean  |  false
 show-overflow-tooltip | 当内容过长被隐藏时显示 tooltip（文字提示框） | Boolean | false
@@ -84,7 +84,7 @@ header-align | 表头对齐方式，若不设置该项，则使用表格的对�
 # Pagination Attributes（分页属性）
   **有关于Pagination分页配置具体请看element官方文档的Pagination**
 
-属性  |  说明  |  类型  |  默认值
+属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 pagination-show | 是否需要分页器 | Boolean  | true
 pager-count | 页码按钮的数量，当总页数超过该值时会折叠 | Number  | 5
@@ -97,14 +97,14 @@ pagination-layout | 组件布局，子组件名用逗号分隔 | String | total,
 
 # Pagination Events（分页的事件）
 
-事件名  |  说明  |  参数
+事件名  |  说明  |  参数
 :----------: | -------  |  :-------:
 @handlePageSize | 获取当前分页的数据 | page,size
 
 
 # Field Attributes（操作（显示字段）属性）
 
-属性  |  说明  |  类型  |  默认值
+属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 dialog-data | 选择显示字段数组 格式如下 [{ name: '我的', // 字段名 state: true, // 选择状态 disabled: true // 是否禁用 }] | Array  | []
 show-amend  | 是否显示修改字段名按钮 | Boolean | false
@@ -115,7 +115,7 @@ field-sort | 显示字段是否排序 |  Boolean | true
 
 # Field Events（操作（显示字段）的事件）
 
-事件名  |  说明  |  参数
+事件名  |  说明  |  参数
 :----------: | -------  |  :-------:
 @amend-field  | 修改单个字段按钮点击事件 |  row, index
 @show-field  | 获取当前的需要显示的字段 |  当前的字段数组
@@ -123,7 +123,7 @@ field-sort | 显示字段是否排序 |  Boolean | true
 
 # Field Methods（操作（显示字段）的方法）
 
-方法名  |  说明  |  参数
+方法名  |  说明  |  参数
 :----------: | -------  |  :-------:
 plDialogOpens | 打开弹窗 | -
 
