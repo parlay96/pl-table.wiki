@@ -129,6 +129,7 @@ plDialogOpens | 打开弹窗 | -
 
 
 # 附加一项 掉落元素在表格中的写法
+``` javascript
  <pl-table-column :resizable="false" drop-action>
           <template slot="header" slot-scope="scope" label="我纯属占位">
             <div style="opacity: 0;width: 10px;overflow: hidden;height: 2px">我纯属占位</div>
@@ -137,3 +138,4 @@ plDialogOpens | 打开弹窗 | -
             <div style="opacity: 0;width: 10px;overflow: hidden;height: 2px">我纯属占位</div>
           </template>
  </pl-table-column>
+```
