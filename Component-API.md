@@ -70,7 +70,7 @@ pagingScrollTopLeft | 让表格滚动条回到顶部和左侧。  场景：当�
 doLayout | 对 Table 进行重新布局。当 Table 或其祖先元素由隐藏切换为显示时，可能需要调用此方法 | --
 
 # Table-column Attributes
-  **有关于el-table-column配置具体请看element官方文档的table-column属性**
+  **有关于pl-table-column配置具体请看element官方文档的table-column属性**
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
