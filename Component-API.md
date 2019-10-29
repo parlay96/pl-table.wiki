@@ -1,4 +1,4 @@
-**注意: pl-table当前对应的element-ui的文档是 2.12.0， 更多配置具体请看element官方文档的table属性/事件/方法，因为有些属性/事件/方法很少用，所以没加入到plTable**
+**注意: pl-table当前对应的element-ui的文档是 2.12.0， 更多配置具体请看element官方文档的table属性/事件/方法，因为有些属性/事件/方法很少用，所以没加入到plTable, 新加功能凡是有看不懂的，请QQ作者吧**
 
 # Table Attributes（表格属性）
 
@@ -10,11 +10,14 @@ border  |  是否显示纵向边框  |  boolean  |  true
 size | Table 的尺寸 / 可选值 medium / small / mini | String | -
 show-summary | 是否需要合计 |  boolean  | false
 show-header	| 是否显示表头 |	boolean	|	true
+current-row-key |	当前行的 key，只写属性	| String,Number	 | --
 empty-text | 空数据时显示的文本内容 | String	|	暂无数据
 default-expand-all | 是否默认展开所有行，当 Table 包含展开行存在或者为树形表格时有效 | Boolean	|	false
 highlight-current-row | 是否要高亮当前行 |  boolean  | true
 stripe | 是否为斑马纹 | boolean | false
+fit	| 列的宽度是否自撑开 |	boolean	|	true
 tree-props | 渲染嵌套数据的配置选项	| Object	|	{ hasChildren: 'hasChildren', children: 'children' }
+select-on-indeterminate	| 在多选表格中，当仅有部分行被选中时，点击表头的多选框时的行为。若为 true，则选中所有行；若为 false，则取消选择所有行 |	Boolean	|	true
 sum-text | 合计行第一列的文本 |	String | "合计"2字
 row-key | 行数据的 Key，用来优化 Table 的渲染；在使用 reserve-selection 功能与显示树形数据时，该属性是必填的。(注意 use-virtual开启时，无效), | String | -
 header-drag-style |  是否修改表格的头部拖动样式， 在配置了header-drag-style属性为true情况下，如果表格列不可被拖动时（怎么设置表格列不可被拖动，请看Table-column属性），那么头部列的右边框线不显示, 但是如果你想列不可被拖动时，表头列右边框线依然显示，请配置header-drag-show | Boolean | false
@@ -38,12 +41,14 @@ row-class-name | 行的 className 的回调方法，也可以使用字符串为�
 cell-class-name | 行单元格的 className 的回调方法，也可以使用字符串为所有单元格设置一个固定的 className | Function({row, column, rowIndex, columnIndex})/String | -
 header-row-class-name | 表头行的 className 的回调方法，也可以使用字符串为所有表头行设置一个固定的 className | Function({row, rowIndex})/String | -
 thtd-beyond-hiding | 开启头部th, 表体td超出隐藏  注意: 此属性必须是在use-virtual开启情况下才有效| Boolean	|	true
+default-sort | 默认的排序列的 prop 和顺序。它的prop属性指定默认的排序的列，order指定默认排序的顺序 | Object | 	order: ascending, descending	如果只指定了prop, 没有指定order, 则默认顺序是ascending
+
 
 # Table Events（表格的事件）
 
 事件名  |  说明  |  参数
 :----------: | -------  |  :-------:
-@table-select-change | 整个表格Checkbox选中的row的id数组, 必须保证row（表格的行数据）存在id且唯一，没有ID可以自己造  注意 : 1. 当@handle-selection-change或者@select或者@select-all事件触发，就会触发这个事件 （可以用来回显表格勾选状态） 2. 参数为 tableSelectData， cancelSelectData  3.  第一个参数是当前表格（含分页）选中项id数组, 第二个参数是当前表格（含分页）取消项id数组  4. 该事件触发方式 需要设置表格属性  record-table-select：true// 具体看表格属性 | tableSelectData， cancelSelectData
+@table-select-change | 整个表格Checkbox选中的row的id数组, 必须保证row（表格的行数据）存在id且唯一，没有ID可以自己造 （不懂问作者）  注意 : 1. 当@handle-selection-change或者@select或者@select-all事件触发，就会触发这个事件 （可以用来回显表格勾选状态） 2. 参数为 tableSelectData， cancelSelectData  3.  第一个参数是当前表格（含分页）选中项id数组, 第二个参数是当前表格（含分页）取消项id数组  4. 该事件触发方式 需要设置表格属性  record-table-select：true// 具体看表格属性 | tableSelectData， cancelSelectData
 @select-all	| 当用户手动勾选全选 Checkbox 时触发的事件 |	selection
 @select  | 当用户手动勾选数据行的 Checkbox 时触发的事件 |	selection, row
 @selection-change | 当选择项发生变化时会触发该事件 | selection
@@ -54,6 +59,8 @@ thtd-beyond-hiding | 开启头部th, 表体td超出隐藏  注意: 此属性必�
 @row-click  | 当某一行被点击时会触发该事件  | row, column, event
 @header-dragend  | 当拖动表头改变了列的宽度的时候会触发该事件  | newWidth, oldWidth, column, event
 @table-body-scroll | 当表体滚动时触发，无论横向还是竖向， 你拿到了table实例，你可以写你自己的功能哦 |  table, event
+@sort-change | 当表格的排序条件发生变化的时候会触发该事件 | { column, prop, order }
+@filter-change | 当表格的筛选条件发生变化的时候会触发该事件，参数的值是一个对象，对象的 key 是 column 的 columnKey，对应的 value 为用户选择的筛选条件的数组。 | filters
 
 
 # Table Methods（表格的方法）
@@ -66,11 +73,15 @@ toggleRowSelection | 用于表格多选，切换某一行的选中状态 | rows 
 setHeight | 当窗口高度变化或者外层高度变化，就调用该方法（从而刷新表格高度） | -
 toggleRowExpansion | 用于可展开表格与树形表格，切换某一行的展开状态，如果使用了第二个参数，则是设置这一行展开与否（expanded 为 true 则展开） | row, expanded
 setCurrentRow | 用于单选表格，设定某一行为选中行，如果调用时不加参数，则会取消目前高亮行的选中状态。 | row
-pagingScrollTopLeft | 让表格滚动条回到顶部和左侧。  场景：当我滚动到底部时，切换分页，不让滚动条在底部或者右侧 | -
+pagingScrollTopLeft | 让表格滚动条回到顶部和左侧。  场景：当我滚动到底部时，切换分页，不让滚动条在底部或者右侧 | --
 doLayout | 对 Table 进行重新布局。当 Table 或其祖先元素由隐藏切换为显示时，可能需要调用此方法 | --
+clearSort | 用于清空排序条件，数据会恢复成未排序的状态 | --
+clearFilter | 不传入参数时用于清空所有过滤条件，数据会恢复成未过滤的状态，也可传入由columnKey组成的数组以清除指定列的过滤条件 | columnKey
+sort | 手动对 Table 进行排序。参数prop属性指定排序列，order指定排序顺序。| 	prop: string, order: string
+
 
 # Table-column Attributes
-  **有关于pl-table-column配置具体请看element官方文档的table-column属性**
+  **有关于pl-table-column更多配置具体请看element官方文档的table-column属性**
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
@@ -103,8 +114,11 @@ pagination-layout | 组件布局，子组件名用逗号分隔 | String | total,
 
 
 
+# 强调一点 以下这个操作显示字段不是表格列，不属于表格，它是一个侧滑弹框, 详细图片展示如下：
 
-# Field Attributes（操作（显示字段）属性）强调一点 这个操作显示字段不是表格列，不属于表格，它是一个侧滑弹框，需要调用显示字段方法才会触发，不懂就QQ作者
+  ![image](https://github.com/livelyPeng/pl-table/blob/master/assets/field.png)
+
+# Field Attributes（操作（显示字段）属性）
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
@@ -115,7 +129,7 @@ amend-btn-icon  | 修改字段名按钮的图标字体 (必须是iconfont字体)
 field-sort | 显示字段是否排序 |  Boolean | true
 
 
-# Field Events（操作（显示字段）的事件）强调一点 这个操作显示字段不是表格列，不属于表格，它是一个侧滑弹框，需要调用显示字段方法才会触发，不懂就QQ作者
+# Field Events（操作（显示字段）的事件）
 
 事件名  |  说明  |  参数
 :----------: | -------  |  :-------:
@@ -123,14 +137,14 @@ field-sort | 显示字段是否排序 |  Boolean | true
 @show-field  | 获取当前的需要显示的字段 |  当前的字段数组
 
 
-# Field Methods（操作（显示字段）的方法）强调一点 这个操作显示字段不是表格列，不属于表格，它是一个侧滑弹框，需要调用显示字段方法才会触发，不懂就QQ作者
+# Field Methods（操作（显示字段）的方法）
 
 方法名  |  说明  |  参数
 :----------: | -------  |  :-------:
 plDialogOpens | 打开弹窗 | -
 
 
-# 附加一项 掉落元素在表格中的写法
+# 附加一项 掉落元素在表格中的写法(加载列的末尾)
 ``` javascript
  <pl-table-column :resizable="false" drop-action>
           <template slot="header" slot-scope="scope" label="我纯属占位">
