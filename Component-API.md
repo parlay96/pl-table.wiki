@@ -102,6 +102,8 @@ pagination-layout | 组件布局，子组件名用逗号分隔 | String | total,
 @handlePageSize | 获取当前分页的数据 | page,size
 
 
+
+
 # Field Attributes（操作（显示字段）属性）强调一点 这个操作显示字段不是表格列，不属于表格，它是一个侧滑弹框，需要调用显示字段方法才会触发，不懂就QQ作者
 
 属性  |  说明  |  类型  |  默认值
