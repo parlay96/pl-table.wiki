@@ -144,7 +144,7 @@ field-sort | 显示字段是否排序 |  Boolean | true
 plDialogOpens | 打开弹窗 | -
 
 
-# 附加一项 掉落元素在表格中的写法(加载列的末尾)
+# 附加一项 掉落元素在表格中的写法(加在列的末尾)
 ``` javascript
  <pl-table-column :resizable="false" drop-action>
           <template slot="header" slot-scope="scope" label="我纯属占位">
