@@ -94,7 +94,7 @@ paginationLayout | 组件布局，子组件名用逗号分隔 | String | total, 
 
 
 # 强调一点 以下这个操作显示字段不是表格列，不属于表格，它是一个侧滑弹框, 详细图片展示如下：
-![image](https://github.com/livelyPeng/pl-table/blob/master/assets/field.png)
+  ![image](https://livelypeng.github.io/pl-table/assets/field.png)
 
 # Field Attributes（操作（显示字段）属性）
 
