@@ -11,7 +11,6 @@ size | Table 的尺寸 / 可选值 medium / small / mini | String | -
 show-summary | 是否需要合计 |  boolean  | false
 show-header	| 是否显示表头 |	boolean	|	true
 current-row-key |	当前行的 key，只写属性	| String,Number	 | --
-empty-text | 空数据时显示的文本内容 | String	|	暂无数据
 default-expand-all | 是否默认展开所有行，当 Table 包含展开行存在或者为树形表格时有效 | Boolean	|	false
 highlight-current-row | 是否要高亮当前行 |  boolean  | true
 stripe | 是否为斑马纹 | boolean | false
@@ -38,11 +37,17 @@ auto-resize |  父元素响应式监听（对于父元素可能存在动态变�
 height-switch | 是否需要去计算表格高度，为false就相当于自适应高度，为true相当于会去计算外层高度，超出高度表格出现滚动条 (注意为false时候，请不要设置useVirtual属性) |  boolean  |  true
 height-change | 是否开启表格高度随数据多少而变化，如数据少的时候，表格高度就变小 那你就改成true； 如你想要表格永远处于外层盒子多高，表格就多高 那你就改成 false， | Boolean | true
 row-class-name | 行的 className 的回调方法，也可以使用字符串为所有行设置一个固定的 className | Function({row, rowIndex})/String | -
+row-style | 行的 style 的回调方法 | Function({row, rowIndex})/Object | -
 cell-class-name | 行单元格的 className 的回调方法，也可以使用字符串为所有单元格设置一个固定的 className | Function({row, column, rowIndex, columnIndex})/String | -
+cell-style | 行单元格的 style 的回调方法，也可以使用一个固定的 Object 为所有单元格设置一样的 Style。 | Function({row, column, rowIndex, columnIndex})/Object | -
 header-row-class-name | 表头行的 className 的回调方法，也可以使用字符串为所有表头行设置一个固定的 className | Function({row, rowIndex})/String | -
+header-row-style | 表头行的 style 的回调方法，也可以使用一个固定的 Object 为所有表头行设置一样的 Style。|	Function({row, rowIndex})/Object |	—
+header-cell-class-name | 表头单元格的 className 的回调方法，也可以使用字符串为所有表头单元格设置一个固定的 className。	Function({row, column, rowIndex, columnIndex})/String	|	—
+header-cell-style	| 表头单元格的 style 的回调方法，也可以使用一个固定的 Object 为所有表头单元格设置一样的 Style。	Function({row, column, rowIndex, columnIndex})/Object |	—
 thtd-beyond-hiding | 开启头部th, 表体td超出隐藏  注意: 此属性必须是在use-virtual开启情况下才有效| Boolean	|	true
 default-sort | 默认的排序列的 prop 和顺序。它的prop属性指定默认的排序的列，order指定默认排序的顺序 | Object | 	order: ascending, descending	如果只指定了prop, 没有指定order, 则默认顺序是ascending
-
+empty-text | 空数据时显示的文本内容,也可以通过 slot="empty" 设置 | String	|	暂无数据
+no-data-height | 空数据空布局的高度,当你是自定义空数据布局，请给出你的空数据布局的高度 | String, Number | 60 （60是表格默认空数据布局的高度，也就是‘暂无数据’几个字的布局高度）
 
 # Table Events（表格的事件）
 
@@ -54,7 +59,14 @@ default-sort | 默认的排序列的 prop 和顺序。它的prop属性指定默�
 @selection-change | 当选择项发生变化时会触发该事件 | selection
 @load-complete  | 当表格加载完成的事件回调 (当高度变化，数据变化，都会重新去计算表格，重新绘画表格，所以需要有些情况，想知道表格加载情况) |  plTable实例对象
 @row-dblclick | 当某一行被双击时会触发该事件 | row, column, event
+@cell-mouse-enter |	当单元格 hover 进入时会触发该事件	| row, column, cell, event
+@cell-mouse-leave | 当单元格 hover 退出时会触发该事件 |	row, column, cell, event
+@cell-click	| 当某个单元格被点击时会触发该事件	| row, column, cell, event
+@cell-dblclick	| 当某个单元格被双击击时会触发该事件 | row, column, cell, event
+@row-contextmenu	| 当某一行被鼠标右键点击时会触发该事件 | row, column, event
 @header-click | 当某一列的表头被点击时会触发该事件 | column, event
+@header-contextmenu	| 当某一列的表头被鼠标右键点击时触发该事件 | column, event
+@current-change	| 当表格的当前行发生变化的时候会触发该事件，如果要高亮当前行，请打开表格的 highlight-current-row 属性 |	currentRow, oldCurrentRow
 @expand-change	| 当用户对某一行展开或者关闭的时候会触发该事件 |	row, expandedRows
 @row-click  | 当某一行被点击时会触发该事件  | row, column, event
 @header-dragend  | 当拖动表头改变了列的宽度的时候会触发该事件  | newWidth, oldWidth, column, event
