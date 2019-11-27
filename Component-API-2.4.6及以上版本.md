@@ -22,7 +22,7 @@ row-key | 行数据的 Key，用来优化 Table 的渲染；在使用 reserve-se
 header-drag-style |  是否修改表格的头部拖动样式， 在配置了header-drag-style属性为true情况下，如果表格列不可被拖动时（怎么设置表格列不可被拖动，请看Table-column属性），那么头部列的右边框线不显示, 但是如果你想列不可被拖动时，表头列右边框线依然显示，请配置header-drag-show | Boolean | false
 header-drag-show | 在配置了header-drag-style属性为true情况下， 如果你想列不可被拖动时，表头列右边框线依然显示，那么就设置为true | Boolean | true
 use-virtual | 是否开启虚拟滚动 (解决大数据渲染卡顿问题) | Boolean | false
-row-height |  use-virtual未开启的情况可以不需要，行高(必须要设置行高，否则会导致表格计算不正确) | Number | 60
+row-height |  use-virtual未开启的情况可以不需要，行高(必须要设置行高，否则会导致表格计算不正确，（这个行高是用来计算的，请保证你的内容区域的高度符合自己的这个行高，不然会行错位，意思就是自己看看td内容多高在设置）) | Number | 60
 excess-rows |	可视区域上方和下方额外渲染的行数，行数越多表格接替渲染效果越好，但越耗性能	| Number | 3
 paging-scroll | 跳转分页是否需要把表体滚动条回到顶部及左侧 (只针对pl-table自带的分页器，自己写的分页器得自己手动调用pagingScrollTopLeft（）方法) | Boolean | true
 span-method | 合并行或列的计算方法 | Function | —
