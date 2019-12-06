@@ -2,7 +2,7 @@
 
 # Table Attributes（表格属性）
 
-属性  |  说明  |  类型  |  默认值
+属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 datas  |  表格数据  |  array  |  -
 record-table-select  |  是否记录表格的选项id(必须保证行ID存在，且唯一) 默认为false （用于我表格每页选中项进行保存，切换分页，不会导致之前页勾选的选项消失）  |  boolean  |  false
@@ -22,7 +22,7 @@ row-key | 行数据的 Key，用来优化 Table 的渲染；在使用 reserve-se
 header-drag-style |  是否修改表格的头部拖动样式， 在配置了header-drag-style属性为true情况下，如果表格列不可被拖动时（怎么设置表格列不可被拖动，请看Table-column属性），那么头部列的右边框线不显示, 但是如果你想列不可被拖动时，表头列右边框线依然显示，请配置header-drag-show | Boolean | false
 header-drag-show | 在配置了header-drag-style属性为true情况下， 如果你想列不可被拖动时，表头列右边框线依然显示，那么就设置为true | Boolean | true
 use-virtual | 是否开启虚拟滚动 (解决大数据渲染卡顿问题) | Boolean | false
-row-height | 行高(必须要设置正确行高，否则会导致表格计算不正确，再次强调这个属性是用来计算的，不是用来给你设置表格行高的，请保证你的tr行内容区域的高度符合你在设置这个属性的值，不然会行错位，比如你tr行内容区域高度明明是60px,结果你这个属性给我20px，那肯定是不对的。必须自己去改变行高保证20，才是对的。 注意：use-virtual未开启的情况可以不需要 | Number | 60
+row-height |  use-virtual未开启的情况可以不需要，行高(必须要设置行高，否则会导致表格计算不正确) | Number | 60
 excess-rows |	可视区域上方和下方额外渲染的行数，行数越多表格接替渲染效果越好，但越耗性能	| Number | 3
 paging-scroll | 跳转分页是否需要把表体滚动条回到顶部及左侧 (只针对pl-table自带的分页器，自己写的分页器得自己手动调用pagingScrollTopLeft（）方法) | Boolean | true
 span-method | 合并行或列的计算方法 | Function | —
@@ -51,9 +51,9 @@ no-data-height | 空数据空布局的高度,当你是自定义空数据布局�
 
 # Table Events（表格的事件）
 
-事件名  |  说明  |  参数
+事件名  |  说明  |  参数
 :----------: | -------  |  :-------:
-@table-select-change | 整个表格Checkbox选中的row的id数组, 必须保证row（表格的行数据）存在id且唯一，没有ID可以自己造 （不懂问作者）  注意 : 1. 当@handle-selection-change或者@select或者@select-all事件触发，就会触发这个事件 （可以用来回显表格勾选状态） 2. 参数为 tableSelectData， cancelSelectData  3.  第一个参数是当前表格（含分页）选中项id数组, 第二个参数是当前表格（含分页）取消项id数组  4. 该事件触发方式 需要设置表格属性  record-table-select：true// 具体看表格属性 | tableSelectData， cancelSelectData
+@table-select-change | 整个表格Checkbox选中的row的id数组, 必须保证row（表格的行数据）存在id且唯一，没有ID可以自己造 （不懂问作者）  注意 : 1. 当@select或者@select-all事件触发，就会触发这个事件 （可以用来回显表格勾选状态） 2. 参数为 tableSelectData 当前表格（含分页）选中项id数组  4. 该事件触发方式 需要设置表格属性  record-table-select：true// 具体看表格属性 | tableSelectData
 @select-all	| 当用户手动勾选全选 Checkbox 时触发的事件 |	selection
 @select  | 当用户手动勾选数据行的 Checkbox 时触发的事件 |	selection, row
 @selection-change | 当选择项发生变化时会触发该事件 | selection
@@ -77,7 +77,7 @@ no-data-height | 空数据空布局的高度,当你是自定义空数据布局�
 
 # Table Methods（表格的方法）
 
-方法名  |  说明  |  参数
+方法名  |  说明  |  参数
 :----------: | -------  |  :-------:
 toggleAllSelection  |  用于多选表格，切换所有行的选中状态  |  -
 clearSelection |  用于表格多选，清空用户的选择 | -
@@ -95,7 +95,7 @@ sort | 手动对 Table 进行排序。参数prop属性指定排序列，order指
 # Table-column Attributes
   **有关于pl-table-column更多配置具体请看element官方文档的table-column属性**
 
-属性  |  说明  |  类型  |  默认值
+属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 drop-action  |  开启掉落元素 （注：就是在表格列中多加一列,这一列你表面是看不见的，用来解决拖动表格引起的表格宽度变小问题，导致出现固定列，与表体分开。多加一列就是为了去自适应当表格拖动列宽小了，然后多加一列去填满剩余的宽度）不知道是啥意思不要紧，一般不会用，用法请看底部） |  boolean  |  false
 show-overflow-tooltip | 当内容过长被隐藏时显示 tooltip（文字提示框） | Boolean | false
@@ -107,7 +107,7 @@ header-align | 表头对齐方式，若不设置该项，则使用表格的对�
 # Pagination Attributes（分页属性）
   **有关于Pagination分页配置具体请看element官方文档的Pagination**
 
-属性  |  说明  |  类型  |  默认值
+属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 pagination-show | 是否需要分页器 | Boolean  | true
 pager-count | 页码按钮的数量，当总页数超过该值时会折叠 | Number  | 5
@@ -120,7 +120,7 @@ pagination-layout | 组件布局，子组件名用逗号分隔 | String | total,
 
 # Pagination Events（分页的事件）
 
-事件名  |  说明  |  参数
+事件名  |  说明  |  参数
 :----------: | -------  |  :-------:
 @handlePageSize | 获取当前分页的数据 | page,size
 
@@ -132,7 +132,7 @@ pagination-layout | 组件布局，子组件名用逗号分隔 | String | total,
 
 # Field Attributes（操作（显示字段）属性）
 
-属性  |  说明  |  类型  |  默认值
+属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 dialog-data | 选择显示字段数组 格式如下 [{ name: '我的', // 字段名 state: true, // 选择状态 disabled: true // 是否禁用 }] | Array  | []
 show-amend  | 是否显示修改字段名按钮 | Boolean | false
@@ -143,7 +143,7 @@ field-sort | 显示字段是否排序 |  Boolean | true
 
 # Field Events（操作（显示字段）的事件）
 
-事件名  |  说明  |  参数
+事件名  |  说明  |  参数
 :----------: | -------  |  :-------:
 @amend-field  | 修改单个字段按钮点击事件 |  row, index
 @show-field  | 获取当前的需要显示的字段 |  当前的字段数组
@@ -151,7 +151,7 @@ field-sort | 显示字段是否排序 |  Boolean | true
 
 # Field Methods（操作（显示字段）的方法）
 
-方法名  |  说明  |  参数
+方法名  |  说明  |  参数
 :----------: | -------  |  :-------:
 plDialogOpens | 打开弹窗 | -
 
