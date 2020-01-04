@@ -48,6 +48,7 @@ thtd-beyond-hiding | 开启头部th, 表体td超出隐藏  注意: 此属性必�
 default-sort | 默认的排序列的 prop 和顺序。它的prop属性指定默认的排序的列，order指定默认排序的顺序 | Object | order: ascending, descending	如果只指定了prop, 没有指定order, 则默认顺序是ascending
 empty-text | 空数据时显示的文本内容,也可以通过 slot="empty" 设置 | String	| 暂无数据
 no-data-height | 空数据空布局的高度,当你是自定义空数据布局，请给出你的空数据布局的高度 | String, Number | 60 （60是表格默认空数据布局的高度，也就是‘暂无数据’几个字的布局高度）
+fixed-columns-roll | 表格有固定列,同时表格有合计,同时表格有横向滚动条，会导致固定列部分的横向滚动条不可拖动，是否需要解决此问题 | Boolean | false
 
 # Table Events（表格的事件）
 
@@ -146,8 +147,8 @@ field-sort | 显示字段是否排序 |  Boolean | true
 事件名  |  说明  |  参数
 :----------: | -------  |  :-------:
 @amend-field  | 修改单个字段按钮点击事件 |  row, index
-@show-field  | 获取当前的需要显示的字段 |  当前的字段数组
-
+@show-field  | 确认按钮点击事件,获取当前的需要显示的字段 |  当前的字段数组
+@reset  | 重置按钮点击事件 |  当前的字段数组
 
 # Field Methods（操作（显示字段）的方法）
 
