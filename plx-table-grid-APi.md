@@ -8,7 +8,6 @@ size | Table 的尺寸 / 可选值 medium / small / mini | String | -
 show-header	| 是否显示表头 |	boolean	|	true
 highlight-current-row | 是否要高亮当前行 |  boolean  | true
 stripe | 是否为斑马纹 | boolean | false
-row-key | 行数据的 Key，用来优化 Table 的渲染；在使用 reserve-selection 功能与显示树形数据时，该属性是必填的。(注意 use-virtual开启时，无效), | String | -
 span-method | 合并行或列的计算方法 | Function | —
 default-sort | 默认的排序列的 prop 和顺序。它的prop属性指定默认的排序的列，order指定默认排序的顺序 | Object | order: ascending, descending	如果只指定了prop, 没有指定order, 则默认顺序是ascending
 height-change | 是否开启表格高度随数据多少而变化，如数据少的时候，表格高度就变小 那你就改成true； 如你想要表格永远处于外层盒子多高，表格就多高 那你就改成 false， | Boolean | true
