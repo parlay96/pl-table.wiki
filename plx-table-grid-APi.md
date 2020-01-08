@@ -76,7 +76,7 @@ show-header-overflow | 设置表头所有内容过长时显示为省略号,建�
 resizable | 对应列是否可以通过拖动改变宽度（需要在 pl-table 上设置 border 属性为真） | boolean | true
 align | 对齐方式 / 可选值：left/center/right  | String | left
 header-align | 表头对齐方式，若不设置该项，则使用表格的对齐方式 / 可选值： left/center/right | String | —
-fixed | 将列固定在左侧或者右侧（注意：与pl-table-column不同在于，不能直接写个fixed，而是写fixed = "left| right"）String | left（固定左侧）, right（固定右侧）
+fixed | 将列固定在左侧或者右侧, 注意：与pl-table-column不同在于，不能直接写个fixed，而是写fixed = "left; right" | String | left"固定左侧", right"定右侧"
 
 # Pagination Attributes（分页属性）
   **有关于Pagination分页配置具体请看element官方文档的Pagination**
