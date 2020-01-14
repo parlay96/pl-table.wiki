@@ -44,7 +44,7 @@ show-header-overflow | 设置表头所有内容过长时显示为省略号,建�
 @header-contextmenu	| 当某一列的表头被鼠标右键点击时触发该事件 | column, event
 @current-change	| 当表格的当前行发生变化的时候会触发该事件，如果要高亮当前行，请打开表格的 highlight-current-row 属性 |	currentRow, oldCurrentRow
 @row-click  | 当某一行被点击时会触发该事件  | row, column, event
-@header-dragend  | 当拖动表头改变了列的宽度的时候会触发该事件  | newWidth, oldWidth, column, event
+@header-dragend  | 当拖动表头改变了列的宽度的时候会触发该事件  | {$rowIndex, column, columnIndex, $columnIndex, fixed, isHidden}
 @table-body-scroll | 当表体滚动时触发，无论横向还是竖向， 你拿到了table实例，你可以写你自己的功能哦 |  table, event
 @sort-change | 当表格的排序条件发生变化的时候会触发该事件 | { column, prop, order }
 @filter-change | 当表格的筛选条件发生变化的时候会触发该事件，参数的值是一个对象，对象的 key 是 column 的 columnKey，对应的 value 为用户选择的筛选条件的数组。 | filters
