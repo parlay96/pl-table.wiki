@@ -64,8 +64,7 @@ pagingScrollTopLeft | 让表格滚动条回到顶部和左侧。  场景：当�
 doLayout | 对 Table 进行重新布局。当 Table 或其祖先元素由隐藏切换为显示时，可能需要调用此方法 | --
 clearSort | 用于清空排序条件，数据会恢复成未排序的状态 | --
 clearFilter | 不传入参数时用于清空所有过滤条件，数据会恢复成未过滤的状态，也可传入由columnKey组成的数组以清除指定列的过滤条件 | columnKey
-sort | 手动对 Table 进行排序。参数prop属性指定排序列，order指定排序顺序。| 	prop: string, order: string
-
+sort | 手动对 Table 进行排序。参数field属性指定排序列，order指定排序顺序。| 	field: string, order?: 'desc' ; 'asc'
 
 # plx-table-column Attributes
   **有关于pl-table-column更多配置具体请看element官方文档的table-column属性**
