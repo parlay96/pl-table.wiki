@@ -71,6 +71,7 @@ sort | 手动对 Table 进行排序。参数field属性指定排序列，order�
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
+filters	| 数据过滤的选项，数组格式，数组中的元素需要有 label 和 value 属性。| Array[{ label, value }] | —
 filter-method | 只对 filters 有效，自定义筛选方法 Function({value, row, column}) | Function | -
 show-overflow |设置所有内容过长时显示为省略号（如果是固定列建议设置该值，提升渲染速度）,建议不要关闭| Boolean | true
 show-header-overflow | 设置表头所有内容过长时显示为省略号,建议不要关闭 | Boolean | true
