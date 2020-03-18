@@ -80,6 +80,23 @@ align | 对齐方式 / 可选值：left/center/right  | String | left
 header-align | 表头对齐方式，若不设置该项，则使用表格的对齐方式 / 可选值： left/center/right | String | —
 fixed | 将列固定在左侧或者右侧, 注意：与pl-table-column不同在于，不能直接写个fixed，而是写fixed = "left; right" | String | left"固定左侧", right"定右侧"
 
+# plx-table-column Slots 插槽
+属性  |  说明  |  类型  |  默认值
+:----------: | -------  |  :-------:  |  :-------:
+header | 自定义表头内容的模板 | - | {column,columnIndex,$columnIndex,$rowIndex}, h
+
+# 实例
+``` javascript
+<plx-table-column>
+  <template v-slot:header>
+     <span style="color: red;">这样玩也行</span>
+  </template>
+ <template v-slot:header="{ column }">
+    <span style="color: red">这样玩也行</span>
+ </template>
+</plx-table-column>
+```
+
 # Pagination Attributes（分页属性）
   **有关于Pagination分页配置具体请看element官方文档的Pagination**
 
@@ -92,6 +109,7 @@ pt-total | 数据总条数 | Number | 0
 page-size | 每页条数 | Number | 10
 current-page | 当前页 | Number | 1
 pagination-layout | 组件布局，子组件名用逗号分隔 | String | total, sizes, prev, pager, next, jumper
+
 
 
 # Pagination Events（分页的事件）
