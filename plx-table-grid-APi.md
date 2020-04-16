@@ -3,6 +3,7 @@
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 datas  |  表格数据  |  array  |  -
+height | 表格高度（不给高度，或者高度为0，那么就是自适应；不给高度或者为0，虚拟滚动直接会关闭） | String, Number | -
 border  |  是否显示纵向边框  |  boolean  |  true
 size | Table 的尺寸 / 可选值 medium / small / mini | String | -
 show-header	| 是否显示表头 |	boolean	|	true
@@ -57,7 +58,6 @@ show-header-overflow | 设置表头所有内容过长时显示为省略号,建�
 toggleAllSelection  |  用于多选表格，切换所有行的选中状态  |  -
 clearSelection |  用于表格多选，清空用户的选择 | -
 toggleRowSelection | 用于表格多选，切换某一行的选中状态 | rows 数据格式: [{  row: row 行, selected: true 或者 false 如果使用了第二个参数(可以不使用)，则是设置这一行选中与否（selected 为 true 则选中）}]
-setHeight | 当窗口高度变化或者外层高度变化，就调用该方法（从而刷新表格高度） | -
 toggleRowExpansion | 用于可展开表格与树形表格，切换某一行的展开状态，如果使用了第二个参数，则是设置这一行展开与否（expanded 为 true 则展开） | row, expanded
 setCurrentRow | 用于单选表格，设定某一行为选中行，如果调用时不加参数，则会取消目前高亮行的选中状态。 | row
 pagingScrollTopLeft | 让表格滚动条回到顶部和左侧。  场景：当我滚动到底部时，切换分页，不让滚动条在底部或者右侧，未开启heightChange当数据变化，表格会存在数据渲染问题，就需要他啦 | 参数top,left，距离顶部或左侧距离 默认为0
@@ -67,7 +67,6 @@ clearFilter | 不传入参数时用于清空所有过滤条件，数据会恢复
 sort | 手动对 Table 进行排序。参数field属性指定排序列，order指定排序顺序。| 	field: string, order?: 'desc' ; 'asc'
 
 # plx-table-column Attributes
-  **有关于pl-table-column更多配置具体请看element官方文档的table-column属性**
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
@@ -96,28 +95,6 @@ header | 自定义表头内容的模板 | - | {column,columnIndex,$columnIndex,$
  </template>
 </plx-table-column>
 ```
-
-# Pagination Attributes（分页属性）
-  **有关于Pagination分页配置具体请看element官方文档的Pagination**
-
-属性  |  说明  |  类型  |  默认值
-:----------: | -------  |  :-------:  |  :-------:
-pagination-show | 是否需要分页器 | Boolean  | true
-pager-count | 页码按钮的数量，当总页数超过该值时会折叠 | Number  | 5
-page-sizes |	每页显示个数选择器的选项设置 | [number， number，number]  | [10, 20, 30, 50]
-pt-total | 数据总条数 | Number | 0
-page-size | 每页条数 | Number | 10
-current-page | 当前页 | Number | 1
-pagination-layout | 组件布局，子组件名用逗号分隔 | String | total, sizes, prev, pager, next, jumper
-
-
-
-# Pagination Events（分页的事件）
-
-事件名  |  说明  |  参数
-:----------: | -------  |  :-------:
-@handlePageSize | 获取当前分页的数据 | page,size
-
 
 
 # 强调一点 以下这个操作显示字段不是表格列，不属于表格，它是一个侧滑弹框, 详细图片展示如下：
