@@ -5,7 +5,7 @@
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 datas  |  表格数据  |  array  |  -
-height | 表格高度（必须给高度）（不给高度，或者高度为0，那么就高度会直接把你设置为0，与pl-table不一样） | String, Number | -
+height | 表格高度（必须给高度）（不给高度，或者高度为0，那么就不会显示，与pl-table不一样） | String, Number | -
 border  |  是否显示纵向边框  |  boolean  |  true
 size | Table 的尺寸 / 可选值 medium / small / mini | String | -
 show-header	| 是否显示表头 |	boolean	|	true
