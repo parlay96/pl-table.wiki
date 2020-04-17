@@ -1,9 +1,11 @@
 # plx-table-grid Attributes（表格属性）
 
+# plx-table-grid和pl-table部分属性/事件不一样，请根据这个文档来写plx吧
+
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 datas  |  表格数据  |  array  |  -
-height | 表格高度（不给高度，或者高度为0，那么就是自适应；不给高度或者为0，虚拟滚动直接会关闭） | String, Number | -
+height | 表格高度（必须给高度）（不给高度，或者高度为0，那么就高度会直接把你设置为0，与pl-table不一样） | String, Number | -
 border  |  是否显示纵向边框  |  boolean  |  true
 size | Table 的尺寸 / 可选值 medium / small / mini | String | -
 show-header	| 是否显示表头 |	boolean	|	true
@@ -99,7 +101,7 @@ header | 自定义表头内容的模板 | - | {column,columnIndex,$columnIndex,$
 
 # 强调一点 以下这个操作显示字段不是表格列，不属于表格，它是一个侧滑弹框, 详细图片展示如下：
 
-  ![image](https://livelypeng.github.io/pl-table/assets/field.png)
+  ![image](https://livelypeng.github.io/pl-table/website-project/assets/field.png)
 
 # Field Attributes（操作（显示字段）属性）
 
