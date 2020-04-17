@@ -25,7 +25,6 @@ header-row-style | 表头行的 style 的回调方法，也可以使用一个固
 header-cell-class-name | 表头单元格的 className 的回调方法，也可以使用字符串为所有表头单元格设置一个固定的 className。	| Function({row, column, rowIndex, columnIndex})/String | —
 header-cell-style | 表头单元格的 style 的回调方法，也可以使用一个固定的 Object 为所有表头单元格设置一样的 Style。 |	Function({row, column, rowIndex, columnIndex})/Object |	—
 empty-text | 空数据时显示的文本内容,也可以通过 slot="empty" 设置 | String	| 暂无数据
-no-data-height | 空数据空布局的高度,当你是自定义空数据布局，请给出你的空数据布局的高度 | String, Number | 60 （60是表格默认空数据布局的高度，也就是‘暂无数据’几个字的布局高度）
 show-overflow |设置所有内容过长时显示为省略号（如果是固定列建议设置该值，提升渲染速度）,建议不要关闭| Boolean | true
 show-header-overflow | 设置表头所有内容过长时显示为省略号,建议不要关闭 | Boolean | true
 
