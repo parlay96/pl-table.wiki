@@ -83,7 +83,7 @@ clearSelection |  用于表格多选，清空用户的选择 | -
 toggleRowSelection | 用于表格多选，切换某一行的选中状态 | rows 数据格式: [{  row: row 行, selected: true 或者 false 如果使用了第二个参数(可以不使用)，则是设置这一行选中与否（selected 为 true 则选中）}]
 toggleRowExpansion | 用于可展开表格与树形表格，切换某一行的展开状态，如果使用了第二个参数，则是设置这一行展开与否（expanded 为 true 则展开） | row, expanded
 setCurrentRow | 用于单选表格，设定某一行为选中行，如果调用时不加参数，则会取消目前高亮行的选中状态。 | row
-pagingScrollTopLeft | 让表格滚动条回到顶部和左侧。  场景：当我滚动到底部时，切换分页，不让滚动条在底部或者右侧，未开启heightChange当数据变化，表格会存在数据渲染问题，就需要他啦 | 参数top,left，距离顶部或左侧距离 默认为0
+pagingScrollTopLeft | 让表格滚动条回到顶部和左侧。 | 参数top,left，距离顶部或左侧距离 默认为0
 doLayout | 对 Table 进行重新布局。当 Table 或其祖先元素由隐藏切换为显示时，可能需要调用此方法 | --
 clearSort | 用于清空排序条件，数据会恢复成未排序的状态 | --
 clearFilter | 不传入参数时用于清空所有过滤条件，数据会恢复成未过滤的状态，也可传入由columnKey组成的数组以清除指定列的过滤条件 | columnKey
