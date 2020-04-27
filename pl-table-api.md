@@ -4,7 +4,7 @@
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
-datas  |  表格数据  |  array  |  -
+datas  |  表格数据(注意：大数据不建议使用双向绑定的 datas 属性（vue 监听会大数据会短暂的卡顿），建议使用 reloadData 函数,请看表格方法)  |  array  |  -
 height | 表格高度（不给高度，或者高度为0，那么就是自适应；不给高度或者为0，虚拟滚动直接会关闭）, 如果你数据多而且高度为0或者为空，那么久会卡死，仔细读前面那句话 | String, Number | -
 record-table-select  | 是否记录表格的选项id(必须保证行ID存在，且唯一) 默认为false （用于我表格每页选中项进行保存，切换分页，不会导致之前页勾选的选项消失）注意：只有每页不超过1000条数据，才有效。  |  boolean  |  false
 border  |  是否显示纵向边框  |  boolean  |  true
@@ -85,6 +85,7 @@ doLayout | 对 Table 进行重新布局。当 Table 或其祖先元素由隐藏�
 clearSort | 用于清空排序条件，数据会恢复成未排序的状态 | --
 clearFilter | 不传入参数时用于清空所有过滤条件，数据会恢复成未过滤的状态，也可传入由columnKey组成的数组以清除指定列的过滤条件 | columnKey
 sort | 手动对 Table 进行排序。参数prop属性指定排序列，order指定排序顺序。| 	prop: string, order: string
+reloadData | 绑定表格数据方法 | data表格数据 实例： this.$refs.plTable.reloadData(我就是表格数据啦)
 
 
 # Table-column Attributes
