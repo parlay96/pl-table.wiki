@@ -4,7 +4,7 @@
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
-datas  |  表格数据  |  array  |  -
+datas  |  表格数据(注意：大数据不建议使用双向绑定的 datas 属性（vue 监听会大数据会短暂的卡顿），建议使用 reloadData 函数,请看表格方法)  |  array  |  -
 height | 表格高度（必须给高度）（不给高度，或者高度为0，那么就不会显示，与pl-table不一样） | String, Number | -
 border  |  是否显示纵向边框  |  boolean  |  true
 size | Table 的尺寸 / 可选值 medium / small / mini | String | -
@@ -60,11 +60,13 @@ clearSelection |  用于表格多选，清空用户的选择 | -
 toggleRowSelection | 用于表格多选，切换某一行的选中状态 | rows 数据格式: [{  row: row 行, selected: true 或者 false 如果使用了第二个参数(可以不使用)，则是设置这一行选中与否（selected 为 true 则选中）}]
 toggleRowExpansion | 用于可展开表格与树形表格，切换某一行的展开状态，如果使用了第二个参数，则是设置这一行展开与否（expanded 为 true 则展开） | row, expanded
 setCurrentRow | 用于单选表格，设定某一行为选中行，如果调用时不加参数，则会取消目前高亮行的选中状态。 | row
-pagingScrollTopLeft | 让表格滚动条回到顶部和左侧。 | 参数top,left，距离顶部或左侧距离 默认为0
+pagingScrollTopLeft | 让表格滚动条回到顶部和左侧  | 参数top,left，距离顶部或左侧距离 默认为0
 doLayout | 对 Table 进行重新布局。当 Table 或其祖先元素由隐藏切换为显示时，可能需要调用此方法 | --
 clearSort | 用于清空排序条件，数据会恢复成未排序的状态 | --
 clearFilter | 不传入参数时用于清空所有过滤条件，数据会恢复成未过滤的状态，也可传入由columnKey组成的数组以清除指定列的过滤条件 | columnKey
 sort | 手动对 Table 进行排序。参数field属性指定排序列，order指定排序顺序。| 	field: string, order?: 'desc' ; 'asc'
+reloadData | 绑定表格数据方法 | data表格数据 实例： this.$refs.plTable.reloadData(我就是表格数据啦)
+
 
 # plx-table-column Attributes
 
