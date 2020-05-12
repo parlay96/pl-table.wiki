@@ -4,8 +4,9 @@
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
-datas  |  表格数据(注意：大数据不建议使用双向绑定的 datas 属性（vue 监听会大数据会短暂的卡顿），建议使用 reloadData 函数,请看表格方法)  |  array  |  -
-height | 表格高度（不给高度，或者高度为0，那么就是自适应；不给高度或者为0，虚拟滚动直接会关闭）, 如果你数据多而且高度为0或者为空，那么久会卡死，仔细读前面那句话 | String, Number | -
+data  |  表格数据(注意：大数据不建议使用双向绑定的 data 属性（vue 监听会大数据会短暂的卡顿），建议使用 reloadData 函数,请看表格方法)  |  array  |  -
+height | 表格高度（不给高度，或者高度为0，那么就是自适应；不给height或者不给maxheight，虚拟滚动直接会关闭）。 如果你数据多而且高度为0或者为空，那么就会卡死 | String, Number | -
+max-height | Table 的最大高度。合法的值为数字 （不给height或者不给maxHeight，虚拟滚动直接会关闭）。| string/number	| —
 record-table-select  | 是否记录表格的选项id(必须保证行ID存在，且唯一) 默认为false （用于我表格每页选中项进行保存，切换分页，不会导致之前页勾选的选项消失）注意：只有每页不超过1000条数据，才有效。  |  boolean  |  false
 border  |  是否显示纵向边框  |  boolean  |  true
 size | Table 的尺寸 / 可选值 medium / small / mini | String | -
@@ -22,7 +23,7 @@ sum-text | 合计行第一列的文本 |	String | "合计"2字
 row-key | 行数据的 Key，用来优化 Table 的渲染；在使用 reserve-selection 功能与显示树形数据时，该属性是必填的。(注意 use-virtual开启时，无效), | String | -
 header-drag-style |  是否修改表格的头部拖动样式 | Boolean | false
 use-virtual | 是否开启虚拟滚动 (解决大数据渲染卡顿问题) | Boolean | false
-row-height |  use-virtual未开启的情况可以不需要，行高(必须要设置行高，否则会导致表格计算不正确) | Number | 60
+row-height |  use-virtual未开启的情况可以不需要，行高(必须要设置行高，如css给td给了80高度，那么你就给row-height给80，不要乱给高度，以td tr高度为准，否则会导致表格计算不正确) | Number | 60
 excess-rows |	可视区域上方和下方额外渲染的行数，行数越多表格接替渲染效果越好，但越耗性能	| Number | 3
 span-method | 合并行或列的计算方法 | Function | —
 tooltip-effect | tooltip effect 属性 / 可选值： dark/light | String | dark
@@ -66,7 +67,7 @@ fixed-columns-roll | 表格有固定列,同时表格有合计,同时表格有横
 @expand-change	| 当用户对某一行展开或者关闭的时候会触发该事件 |	row, expandedRows
 @row-click  | 当某一行被点击时会触发该事件  | row, column, event
 @header-dragend  | 当拖动表头改变了列的宽度的时候会触发该事件  | newWidth, oldWidth, column, event
-@table-body-scroll | 当表体滚动时触发，无论横向还是竖向， 你拿到了table实例，你可以写你自己的功能哦 |  table, event
+@table-body-scroll | 当表体滚动时触发，无论横向还是竖向 |  {scrollTop， scrollLeft, table}, event
 @sort-change | 当表格的排序条件发生变化的时候会触发该事件 | { column, prop, order }
 @filter-change | 当表格的筛选条件发生变化的时候会触发该事件，参数的值是一个对象，对象的 key 是 column 的 columnKey，对应的 value 为用户选择的筛选条件的数组。 | filters
 
@@ -94,11 +95,30 @@ reloadData | 绑定表格数据方法 | data表格数据 实例： this.$refs.pl
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 border-line | 是否显示头部列的右边框线(前提是开启了header-drag-style属性) | boolean | true
-drop-action  |  开启掉落元素 （注：就是在表格列中多加一列,这一列你表面是看不见的，用来解决拖动表格引起的表格宽度变小问题，导致出现固定列，与表体分开。多加一列就是为了去自适应当表格拖动列宽小了，然后多加一列去填满剩余的宽度）不知道是啥意思不要紧，一般不会用，用法请看底部） |  boolean  |  false
 show-overflow-tooltip | 当内容过长被隐藏时显示 tooltip（文字提示框） | Boolean | false
 resizable | 对应列是否可以通过拖动改变宽度（需要在 el-table 上设置 border 属性为真） | boolean | true
 align | 对齐方式 / 可选值：left/center/right  | String | left
 header-align | 表头对齐方式，若不设置该项，则使用表格的对齐方式 / 可选值： left/center/right | String | —
+
+
+# Table分页属性（是ele的分页组件，用法请看实例文件）
+
+属性  |  说明  |  类型  |  默认值
+:----------: | -------  |  :-------:  |  :-------:
+pagination-show | 是否显示分页组件 | boolean | false
+total | 总条目数 | number | -
+pager-count | 页码按钮的数量，当总页数超过该值时会折叠 | number | 5
+page-size | 每页显示条目个数  | Number | 10
+current-page | 当前页数 | Number | 1
+page-sizes	每页显示个数选择器的选项设置 |	number[] | [10, 20, 30, 50]
+layout | 组件布局，子组件名用逗号分隔 |	String	| total, sizes, prev, pager, next, jumper
+
+
+# Table分页事件
+
+事件名  |  说明  |  参数
+:----------: | -------  |  :-------:
+@handlePageSize  | 分页变化，条数变化 | { size: 条数 page: 页 }
 
 
 # 强调一点 以下这个操作显示字段不是表格列，不属于表格，它是一个侧滑弹框, 详细图片展示如下：
@@ -129,16 +149,3 @@ field-sort | 显示字段是否排序 |  Boolean | true
 方法名  |  说明  |  参数
 :----------: | -------  |  :-------:
 plDialogOpens | 打开弹窗 | -
-
-
-# 附加一项 掉落元素在表格中的写法(加在列的末尾)
-``` javascript
- <pl-table-column :resizable="false" drop-action>
-          <template slot="header" slot-scope="scope" label="我纯属占位">
-            <div style="opacity: 0;width: 10px;overflow: hidden;height: 2px">我纯属占位</div>
-          </template>
-          <template slot-scope="scope">
-            <div style="opacity: 0;width: 10px;overflow: hidden;height: 2px">我纯属占位</div>
-          </template>
- </pl-table-column>
-```
