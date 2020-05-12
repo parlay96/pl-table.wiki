@@ -4,8 +4,9 @@
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
-datas  |  表格数据(注意：大数据不建议使用双向绑定的 datas 属性（vue 监听会大数据会短暂的卡顿），建议使用 reloadData 函数,请看表格方法)  |  array  |  -
-height | 表格高度（必须给高度）（不给高度，或者高度为0，那么就不会显示，与pl-table不一样） | String, Number | -
+data  |  表格数据(注意：大数据不建议使用双向绑定的 data 属性（vue 监听会大数据会短暂的卡顿），建议使用 reloadData 函数,请看表格方法)  |  array  |  -
+height | 表格高度（不给高度，或者高度为0，那么就是自适应； 如果你数据多而且高度为0或者为空，那么就会卡死 | String, Number | -
+max-height | Table 的最大高度。合法的值为数字 （不给height或者不给maxHeight，虚拟滚动直接会关闭）。| string/number	| —
 border  |  是否显示纵向边框  |  boolean  |  true
 size | Table 的尺寸 / 可选值 medium / small / mini | String | -
 show-header	| 是否显示表头 |	boolean	|	true
@@ -46,7 +47,7 @@ show-header-overflow | 设置表头所有内容过长时显示为省略号,建�
 @current-change	| 当表格的当前行发生变化的时候会触发该事件，如果要高亮当前行，请打开表格的 highlight-current-row 属性 |	currentRow, oldCurrentRow
 @row-click  | 当某一行被点击时会触发该事件  | row, column, event
 @header-dragend  | 当拖动表头改变了列的宽度的时候会触发该事件  | {$rowIndex, column, columnIndex, $columnIndex, fixed, isHidden}
-@table-body-scroll | 当表体滚动时触发，无论横向还是竖向， 你拿到了table实例，你可以写你自己的功能哦 |  table, event
+@table-body-scroll | 当表体滚动时触发，无论横向还是竖向 |  {scrollTop,scrollLeft}, event
 @sort-change | 当表格的排序条件发生变化的时候会触发该事件 | { column, prop, order }
 @filter-change | 当表格的筛选条件发生变化的时候会触发该事件，参数的值是一个对象，对象的 key 是 column 的 columnKey，对应的 value 为用户选择的筛选条件的数组。 | filters
 
@@ -97,6 +98,26 @@ header | 自定义表头内容的模板 | - | {column,columnIndex,$columnIndex,$
  </template>
 </plx-table-column>
 ```
+
+
+# Table分页属性（是ele的分页组件，用法请看实例文件）
+
+属性  |  说明  |  类型  |  默认值
+:----------: | -------  |  :-------:  |  :-------:
+pagination-show | 是否显示分页组件 | boolean | false
+total | 总条目数 | number | -
+pager-count | 页码按钮的数量，当总页数超过该值时会折叠 | number | 5
+page-size | 每页显示条目个数  | Number | 10
+current-page | 当前页数 | Number | 1
+page-sizes	每页显示个数选择器的选项设置 |	number[] | [10, 20, 30, 50]
+layout | 组件布局，子组件名用逗号分隔 |	String	| total, sizes, prev, pager, next, jumper
+
+
+# Table分页事件
+
+事件名  |  说明  |  参数
+:----------: | -------  |  :-------:
+@handlePageSize  | 分页变化，条数变化 | { size: 条数 page: 页 }
 
 
 # 强调一点 以下这个操作显示字段不是表格列，不属于表格，它是一个侧滑弹框, 详细图片展示如下：
