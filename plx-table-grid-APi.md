@@ -14,7 +14,7 @@ highlight-current-row | 是否要高亮当前行 |  boolean  | true
 stripe | 是否为斑马纹 | boolean | false
 span-method | 合并行或列的计算方法 | Function | —
 show-summary | 是否需要合计 |  boolean  | false
-summary-method | 自定义的合计计算方法  | Function({ columns, data })	| —
+summary-method | 自定义的合计计算方法，看实例请看下面的最底部  | Function({ columns, data })	| —
 default-sort | 默认的排序列的 field和顺序。它的field属性指定默认的排序的列，order指定默认排序的顺序 | Object | order: asc升序,desc降序
 row-class-name | 行的 className 的回调方法，也可以使用字符串为所有行设置一个固定的 className | Function({row, rowIndex})/String | -
 row-style | 行的 style 的回调方法 | Function({row, rowIndex})/Object | -
@@ -148,3 +148,32 @@ field-sort | 显示字段是否排序 |  Boolean | true
 方法名  |  说明  |  参数
 :----------: | -------  |  :-------:
 plDialogOpens | 打开弹窗 | -
+
+
+# 合计方法实例
+  // plx的合计
+   summaryMethod ({ columns, data }) {
+          const means = []
+          columns.forEach((column, columnIndex) => {
+                if (columnIndex === 0) {
+                    means.push('合计')
+                } else {
+                    const values = data.map(item => Number(item[column.property]));
+                    if (!values.every(value => isNaN(value))) {
+                        means[columnIndex] = values.reduce((prev, curr) => {
+                            const value = Number(curr);
+                            if (!isNaN(value)) {
+                                return prev + curr;
+                            } else {
+                                return prev;
+                            }
+                        }, 0);
+                        means[columnIndex] += ' 元';
+                    } else {
+                        means[columnIndex] = '';
+                    }
+                }
+            })
+          // 返回一个二维数组的表尾合计
+          return [means]
+      },
