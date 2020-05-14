@@ -87,7 +87,7 @@ clearSort | 用于清空排序条件，数据会恢复成未排序的状态 | --
 clearFilter | 不传入参数时用于清空所有过滤条件，数据会恢复成未过滤的状态，也可传入由columnKey组成的数组以清除指定列的过滤条件 | columnKey
 sort | 手动对 Table 进行排序。参数prop属性指定排序列，order指定排序顺序。| 	prop: string, order: string
 reloadData | 绑定表格数据方法 | data表格数据 实例： this.$refs.plTable.reloadData(我就是表格数据啦)
-
+scrollBottom | 表格滚动到底部 | -
 
 # Table-column Attributes
   **有关于pl-table-column更多配置具体请看element官方文档的table-column属性**
@@ -101,7 +101,7 @@ align | 对齐方式 / 可选值：left/center/right  | String | left
 header-align | 表头对齐方式，若不设置该项，则使用表格的对齐方式 / 可选值： left/center/right | String | —
 
 
-# Table分页属性（是ele的分页组件，用法请看实例文件）
+# Table分页属性（是ele的分页组件，用法请看实例文件）使用分页组件然后动态计算高度需要注意的问题请看下面最底部描述
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
@@ -149,3 +149,16 @@ field-sort | 显示字段是否排序 |  Boolean | true
 方法名  |  说明  |  参数
 :----------: | -------  |  :-------:
 plDialogOpens | 打开弹窗 | -
+
+
+
+你加了分页 我里面会延迟去设置高度，因为我要计算分页的高度，此时分页还没出来 我得mounted后去计算，所以你在mounted去计算高度 是有问题的     你可以不是呀分页组件就没问题了
+，使用分页组件  请 settimeout下再去设置高度
+  mounted () {
+        // 不使用分页
+        this.height = window.innerHeight - 50
+        // 使用分页你得这样去计算高度
+        setTimeout(() => {
+            this.height = window.innerHeight - 50
+        })
+    },
