@@ -151,6 +151,7 @@ plDialogOpens | 打开弹窗 | -
 
 
 # 合计方法实例
+``` javascript
   // plx的合计
    summaryMethod ({ columns, data }) {
           const means = []
@@ -177,3 +178,5 @@ plDialogOpens | 打开弹窗 | -
           // 返回一个二维数组的表尾合计
           return [means]
       },
+```
+
