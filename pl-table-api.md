@@ -41,7 +41,7 @@ header-row-class-name | 表头行的 className 的回调方法，也可以使用
 header-row-style | 表头行的 style 的回调方法，也可以使用一个固定的 Object 为所有表头行设置一样的 Style。| Function({row, rowIndex})/Object | —
 header-cell-class-name | 表头单元格的 className 的回调方法，也可以使用字符串为所有表头单元格设置一个固定的 className。	| Function({row, column, rowIndex, columnIndex})/String | —
 header-cell-style | 表头单元格的 style 的回调方法，也可以使用一个固定的 Object 为所有表头单元格设置一样的 Style。 |	Function({row, column, rowIndex, columnIndex})/Object |	—
-thtd-beyond-hiding | 开启头部th, 表体td超出隐藏  注意: 此属性必须是在use-virtual开启情况下才有效| Boolean | true
+thtd-beyond-hiding | 开启头部th, 表体td超出隐藏  注意: 此属性必须是在use-virtual开启情况下才有效, 如果关闭了，请把pl-table-column的showOverflowTooltip属性改为true，不然表格一定会出现错乱，相当于你可以让头部超出不隐藏。但是你不能让表体行超出不隐藏| Boolean | true
 default-sort | 默认的排序列的 prop 和顺序。它的prop属性指定默认的排序的列，order指定默认排序的顺序 | Object | order: ascending, descending	如果只指定了prop, 没有指定order, 则默认顺序是ascending
 empty-text | 空数据时显示的文本内容,也可以通过 slot="empty" 设置 | String	| 暂无数据
 fixed-columns-roll | 表格有固定列,同时表格有合计,同时表格有横向滚动条，会导致固定列部分的横向滚动条不可拖动，是否需要解决此问题 | Boolean | false
