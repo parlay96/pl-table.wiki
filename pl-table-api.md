@@ -54,7 +54,6 @@ fixed-columns-roll | 表格有固定列,同时表格有合计,同时表格有横
 @select-all	| 当用户手动勾选全选 Checkbox 时触发的事件 | selection
 @select  | 当用户手动勾选数据行的 Checkbox 时触发的事件 |	selection, row
 @selection-change | 当选择项发生变化时会触发该事件 | selection
-@load-complete  | 当表格加载完成的事件回调 (当高度变化，数据变化，都会重新去计算表格，重新绘画表格，所以需要有些情况，想知道表格加载情况) |  plTable实例对象
 @row-dblclick | 当某一行被双击时会触发该事件 | row, column, event
 @cell-mouse-enter | 当单元格 hover 进入时会触发该事件 | row, column, cell, event
 @cell-mouse-leave | 当单元格 hover 退出时会触发该事件 |	row, column, cell, event
