@@ -4,7 +4,7 @@
 
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
-data  |  表格数据(注意：大数据不建议使用双向绑定的 data 属性（vue 监听会大数据会短暂的卡顿），建议使用 reloadData 函数,请看表格方法)  |  array  |  -
+data  |  表格数据(注意：大数据不建议使用双向绑定的 data 属性（vue 监听会大数据会短暂的卡顿），建议使用 reloadData 函数,请看表格方法)  |  array (如果表格数据row中存在disabled这个属性为true,那么当前行会被加上蒙层，不可点击。相当于屏蔽) |  -
 height | 表格高度（不给高度，或者高度为0，那么就是自适应；不给height或者不给maxheight，虚拟滚动直接会关闭）。 如果你数据多而且高度为0或者为空，那么就会卡死，不支持百分比 | String, Number | -
 max-height | Table 的最大高度。合法的值为数字 （不给height或者不给maxHeight，虚拟滚动直接会关闭）。不支持百分比| string/number	| —
 record-table-select  | 是否记录表格的选项id(必须保证行ID存在，且唯一) 默认为false （用于我表格每页选中项进行保存，切换分页，不会导致之前页勾选的选项消失）注意：只有每页不超过1000条数据，才有效。  |  boolean  |  false
@@ -14,25 +14,26 @@ show-summary | 是否需要合计 |  boolean  | false
 show-header	| 是否显示表头 |	boolean	|	true
 current-row-key |	当前行的 key，只写属性	| String,Number	 | --
 default-expand-all | 是否默认展开所有行，当 Table 包含展开行存在或者为树形表格时有效 | Boolean	|	false
+expand-row-keys	|  可以通过该属性设置 Table 目前的展开行，需要设置 row-key 属性才能使用，该属性为展开行的 keys 数组。 |	Array |	—
 highlight-current-row | 是否要高亮当前行 |  boolean  | true
+inverse-current-row | 是否需要反选高亮当前行（当点击行默认为选中，必须点击其他行才能取消选中，这是ele的原则。那么是否需要点击行选中，再次点击当前选中行就取消呢，请设置这个属性吧） |  boolean  | false
 stripe | 是否为斑马纹 | boolean | false
 fit	| 列的宽度是否自撑开 |	boolean	|	true
-tree-props | 渲染嵌套数据的配置选项	| Object	|	{ hasChildren: 'hasChildren', children: 'children' }
+tree-props | 渲染嵌套数据的配置选项, 开启row-key后可以配置（基本的树表格配置，如同element的树表格） | Object	|	{ hasChildren: 'hasChildren', children: 'children' }
+tree-config | pl-table大数据树形表格配置项，必去开启row-key 且 开启use-virtual 才有效的配置 | Object | 请看tree-config的配置参数描述
 select-on-indeterminate	| 在多选表格中，当仅有部分行被选中时，点击表头的多选框时的行为。若为 true，则选中所有行；若为 false，则取消选择所有行 |	Boolean	|	true
 sum-text | 合计行第一列的文本 |	String | "合计"2字
-row-key | 行数据的 Key，用来优化 Table 的渲染；在使用 reserve-selection 功能与显示树形数据时，该属性是必填的。(注意 use-virtual开启时，无效), | String | -
+row-key | 行数据的 Key，用来优化 Table 的渲染；在使用树形数据时，该属性是必填的。(注意 开启row-key 代表你当前使用的是普通的树表格跟element树表格一样。 但是同时开启use-virtual时，就是大数据树表格，具体请看实例), | String | -
 header-drag-style |  是否修改表格的头部拖动样式 | Boolean | false
-use-virtual | 是否开启虚拟滚动 (解决大数据渲染卡顿问题) | Boolean | false
+use-virtual | 是否开启虚拟滚动 (解决大数据渲染卡顿问题)， 不开启row-key代表是个大数据表格，开启row-key代表是个大数据树型表格 | Boolean | false
 row-height |  use-virtual未开启的情况可以不需要，行高(必须要设置行高，如css给td给了80高度，那么你就给row-height给80，不要乱给高度，以td tr高度为准，否则会导致表格计算不正确) | Number | 60
 excess-rows |	可视区域上方和下方额外渲染的行数，行数越多表格接替渲染效果越好，但越耗性能	| Number | 3
 span-method | 合并行或列的计算方法 | Function | —
 tooltip-effect | tooltip effect 属性 / 可选值： dark/light | String | dark
 tooltip-placement | Tooltip 的出现位置 (注意：此属性必须开useVirtual才生效， 不开启useVirtual，就是默认为top,不可配置) / 可选值: 自己查看element的Tooltip组件的placement属性 | String | top
-total-option | 需要合计的选项（需要开启showSummary：true） （注意：当写了自定义合计方法（summary-method），此属性不在生效） |   totalOption格式如下 = [{ label: '金额', // 需要合计的表头名 unit: '元' // 合计出来的单位名 }] | []
-summary-method | 自定义的合计计算方法，（注意：当写了自定义合计方法，total-option属性不在生效） | Function({ columns, data })	| —
-addfence | 是否需要在表格尾部添加一行计算表格围栏。（比如你觉得合计一行不够，你还需要求平均值，或者其他）默认为帮你求平均值 | 如果你要自定义 请看fenceMethod属性 | Boolean | false
-fence-method | 自定义新添加计算围栏的计算方法（类似自定义合计算方法一样）| Function({ columns, data }) | -
-big-data-checkbox | 大量数据时候（至少数据量大于3000条每页），表格存在selection选择列表时，是否开启解决全选卡顿（缓慢）问题，开启此项可能影响table-column的selectable属性功能，最好不要使用selectable | Boolean | false
+total-option | 需要合计的选项（需要开启showSummary：true），你可以使用下面这个自定义合计哦，很有特色哦（注意：当写了自定义合计方法（summary-method），此属性不在生效） |   totalOption格式如下 = [{ label: '金额', // 需要合计的表头名 unit: '元' // 合计出来的单位名 }] | []
+summary-method | 自定义的合计计算方法，pl-table合计特色(跟ele合计有区别，怎么用？请看当前页面底部实例)（注意：当写了自定义合计方法，total-option属性不在生效） | Function({ columns, data })	| —
+big-data-checkbox | 大量数据时候（至少数据量大于3000条每页），表格存在selection选择列表时，是否开启解决全选卡顿（缓慢）问题 | Boolean | false
 row-class-name | 行的 className 的回调方法，也可以使用字符串为所有行设置一个固定的 className | Function({row, rowIndex})/String | -
 row-style | 行的 style 的回调方法 | Function({row, rowIndex})/Object | -
 cell-class-name | 行单元格的 className 的回调方法，也可以使用字符串为所有单元格设置一个固定的 className | Function({row, column, rowIndex, columnIndex})/String | -
@@ -45,6 +46,18 @@ thtd-beyond-hiding | 开启头部th, 表体td超出隐藏  注意: 此属性必�
 default-sort | 默认的排序列的 prop 和顺序。它的prop属性指定默认的排序的列，order指定默认排序的顺序 | Object | order: ascending, descending	如果只指定了prop, 没有指定order, 则默认顺序是ascending
 empty-text | 空数据时显示的文本内容,也可以通过 slot="empty" 设置 | String	| 暂无数据
 fixed-columns-roll | 表格有固定列,同时表格有合计,同时表格有横向滚动条，会导致固定列部分的横向滚动条不可拖动，是否需要解决此问题 | Boolean | false
+selectTrClass | 如果当前行被选中了 列type存在类型为selection，就给当前行给个类样式,  示例: 比如你给这个属性给个selectTr（样式名）字符串，然后你就可以在你项目的CSS文件里面这样写  .selectTr td { background: #ccc !important;color: red !important;} | String | —
+data-changes-scroll-top | 数据变化滚动条是否滚动到顶部  | Boolean | true
+
+* tree-config属性描述 格式：{ children: 'children', .... } 属性名 | 描述 | 类型 | 默认值
+  * children | 树子节点的属性 | String | children
+  * indent | 树节点的缩进 | Number |  20
+  * iconOpen | 自定义展开后显示的图标,暂无(没时间做) | String | -
+  * iconClose | 自定义收起后显示的图标，暂无(没时间做 | String | -
+  * expandAll | 默认展开所有子孙树节点（只会在初始化时被触发一次） Boolean | false
+  * trigger | 触发方式  default（点击按钮触发）, cell（点击单元格触发）, row（点击行触发）| String | default
+  * expandRowKeys | 默认展开指定树节点（只会在初始化时被触发一次，需要有 row-key属性值的字段）| Array<Row.row-key> | -
+　
 
 # Table Events（表格的事件）
 
@@ -87,6 +100,13 @@ clearFilter | 不传入参数时用于清空所有过滤条件，数据会恢复
 sort | 手动对 Table 进行排序。参数prop属性指定排序列，order指定排序顺序。| 	prop: string, order: string
 reloadData | 绑定表格数据方法 | data表格数据 实例： this.$refs.plTable.reloadData(我就是表格数据啦)
 scrollBottom | 表格滚动到底部 | -
+isTreeExpandByRow(row) | 用于pl-table大数据树（2.7.5版本新增），判断行是否为树形节点展开状态 返回 Boolean | Row
+setAllTreeExpansion | 用于pl-table大数据树（2.7.5版本新增），设置所有树节点的展开与否 | -
+clearTreeExpand |  用于pl-table大数据树（2.7.5版本新增），手动清空树形节点的展开状态，数据会恢复成未展开的状态 | -
+getTreeExpandRecords | 用于pl-table大数据树（2.7.5版本新增）, 获取已展开的节点（注意，即使父节点被收起，只要该节点还处于展开状态都能获取到）| - Array<Row>
+setTreeExpansion(rows, checked) | 用于pl-table大数据树（2.7.5版本新增），设置展开树形节点，二个参数设置这一行展开与否 | row: Row, checked: boolean
+toggleTreeExpansion(row) | 用于pl-table大数据树（2.7.5版本新增），切换展开树形节点的状态 | row: Row
+
 
 # Table-column Attributes
   **有关于pl-table-column更多配置具体请看element官方文档的table-column属性**
@@ -94,6 +114,7 @@ scrollBottom | 表格滚动到底部 | -
 属性  |  说明  |  类型  |  默认值
 :----------: | -------  |  :-------:  |  :-------:
 border-line | 是否显示头部列的右边框线(前提是开启了header-drag-style属性) | boolean | true
+tree-node | 只对use-virtual 和row-key配置时有效，指定为树节点（大数据树的关键点之一） | Boolean | false
 show-overflow-tooltip | 当内容过长被隐藏时显示 tooltip（文字提示框） | Boolean | false
 resizable | 对应列是否可以通过拖动改变宽度（需要在 el-table 上设置 border 属性为真） | boolean | true
 align | 对齐方式 / 可选值：left/center/right  | String | left
@@ -150,9 +171,10 @@ field-sort | 显示字段是否排序 |  Boolean | true
 plDialogOpens | 打开弹窗 | -
 
 
-
-你加了分页 我里面会延迟去设置高度，因为我要计算分页的高度，此时分页还没出来 我得mounted后去计算，所以你在mounted去计算高度 是有问题的     你可以不是呀分页组件就没问题了
-，使用分页组件  请 settimeout下再去设置高度
+# 使用了分页，在动态设置高度注意
+``` javascript
+// 你加了分页 我里面会延迟去设置高度，因为我要计算分页的高度，此时分页还没出来 我得mounted后去计算，所以你在mounted去计算高度 是有问题的     你可以不是呀分页组件就没问题了
+// ，使用分页组件  请 settimeout下再去设置高度
   mounted () {
         // 不使用分页
         this.height = window.innerHeight - 50
@@ -161,3 +183,79 @@ plDialogOpens | 打开弹窗 | -
             this.height = window.innerHeight - 50
         })
     },
+```
+
+
+# pl-table官方合计实例
+``` javascript
+  summaryMethod ({ columns, data }) {
+            function cacl(arr, callback) {
+                let ret;
+                for (let i=0; i<arr.length;i++) {
+                    ret = callback(arr[i], ret);
+                }
+                return ret;
+            }
+            Array.prototype.sum = function () {
+                return cacl(this, function (item, sum) {
+                    if (typeof (sum) == 'undefined') {
+                        return item;
+                    }
+                    else {
+                        return sum += item;
+                    }
+                });
+            };
+            Array.prototype.avg = function () {
+                if (this.length == 0) {
+                    return 0;
+                }
+                return this.sum(this) / this.length;
+            };
+            const means = [] // 合计
+            const fenceSums = [] // 平均值
+            columns.forEach((column, columnIndex) => {
+                  if (columnIndex === 0) {
+                      means.push('合计')
+                      fenceSums.push('平均值')
+                  } else {
+                      const values = data.map(item => Number(item[column.property]));
+                      // 合计
+                      if (!values.every(value => isNaN(value))) {
+                          means[columnIndex] = values.reduce((prev, curr) => {
+                              const value = Number(curr);
+                              if (!isNaN(value)) {
+                                  return prev + curr;
+                              } else {
+                                  return prev;
+                              }
+                          }, 0);
+                          // means[columnIndex] += ' 元'
+                          // 改变了ele的合计方式，扩展了合计场景
+                          // 你以为就只有上面这样玩吗？错啦，你还可以自定义样式哦
+                          // means[columnIndex] = '<span style="color: red">' + means[columnIndex] + '元</span>'
+                          means[columnIndex] = '<span style="color: red">' + means[columnIndex] + '元</span><br/><span>123</span>'
+                      } else {
+                          means[columnIndex] = '';
+                      }
+                      // 平均值
+                      const precisions = [];
+                      let notNumber = true;
+                      values.forEach(value => {
+                          if (!isNaN(value)) {
+                              notNumber = false;
+                              let decimal = ('' + value).split('.')[1];
+                              precisions.push(decimal ? decimal.length : 0);
+                          }
+                      });
+                      if (!notNumber) {
+                          fenceSums[columnIndex] = values.avg()
+                      } else {
+                          fenceSums[columnIndex] = '';
+                      }
+                  }
+              })
+            // 返回一个二维数组的表尾合计
+            return [means, fenceSums]
+        }
+```
