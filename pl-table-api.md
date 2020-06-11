@@ -23,7 +23,7 @@ tree-props | 渲染嵌套数据的配置选项, 开启row-key后可以配置（�
 tree-config | pl-table大数据树形表格配置项，必去开启row-key 且 开启use-virtual 才有效的配置 | Object | 请看tree-config的配置参数描述
 select-on-indeterminate	| 在多选表格中，当仅有部分行被选中时，点击表头的多选框时的行为。若为 true，则选中所有行；若为 false，则取消选择所有行 |	Boolean	|	true
 sum-text | 合计行第一列的文本 |	String | "合计"2字
-row-key | 行数据的 Key，用来优化 Table 的渲染；在使用树形数据时，该属性是必填的。(注意 开启row-key 代表你当前使用的是普通的树表格跟element树表格一样。 但是同时开启use-virtual时，就是大数据树表格，具体请看实例), | String | -
+row-key | 行数据的 Key，用来优化 Table 的渲染；在使用树形数据时（你不是树形数据表格  请不要给此属性），该属性是必填的。(注意 开启row-key 代表你当前使用的是普通的树表格跟element树表格一样。 但是同时开启use-virtual时，就是大数据树表格，具体请看实例), | String | -
 header-drag-style |  是否修改表格的头部拖动样式 | Boolean | false
 use-virtual | 是否开启虚拟滚动 (解决大数据渲染卡顿问题)， 不开启row-key代表是个大数据表格，开启row-key代表是个大数据树型表格 | Boolean | false
 row-height |  use-virtual未开启的情况可以不需要，行高(必须要设置行高，如css给td给了80高度，那么你就给row-height给80，不要乱给高度，以td tr高度为准，否则会导致表格计算不正确) | Number | 60
